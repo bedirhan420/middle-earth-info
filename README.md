@@ -25,6 +25,19 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 - `arda-links.js`: soy ağacındaki kişileri ansiklopedi maddeleriyle eşler (`merge.py` üretir)
 - `vendor-dagre.min.js`: ağaç yerleşimi için [dagre](https://github.com/dagrejs/dagre) (MIT)
 
+## Dil desteği (TR / EN)
+
+Üst bardaki **TR / EN** düğmesi bütün arayüzü değiştirir; seçim tarayıcıda hatırlanır. Türkçe veriler `data/tr/` klasöründedir ve özgün İngilizce veriye dokunmaz:
+
+- `data/tr/fields.json`: bilgi kutularındaki alanların Türkçesi (tarih, ırk, tür, sonuç, köken gibi yaklaşık 2.000 değer). `tools/build_tr_fields.py` ile `tools/tr_fields_*.json` sözlüklerinden üretilir.
+- `data/tr/names.json`: savaş, kültür ve eser adlarının Türkçesi.
+- `data/tr/quotes.json`: 50 sözün Türkçesi (özgün sırayla).
+- `data/tr/text/<tür>.json`: madde metinlerinin Türkçesi, `lotr_page_id` anahtarıyla. Çevirisi olmayan maddede İngilizce asıl ve bir not gösterilir.
+
+Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler ve 50 eserin tamamı çevrildi. Karakter, ırk, savaş, yer ve kültür metinleri aşama aşama çevriliyor.
+
+Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türkçedir.
+
 ## Kaynak ve lisans
 
 Madde metinleri The One Wiki to Rule Them All (lotr.fandom.com) sitesinden alınmıştır ve CC BY-SA lisanslıdır. Sözler J.R.R. Tolkien'in *Yüzüklerin Efendisi* eserindendir. Soy ağacı ve zaman çizgisi verileri Silmarillion, Yüzüklerin Efendisi ekleri, Bitmemiş Öyküler ve Orta Dünya Tarihi esas alınarak derlenmiştir.

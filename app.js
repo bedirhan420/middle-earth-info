@@ -1,6 +1,78 @@
-/* Orta Dünya Ansiklopedisi — mudroljub/TolkienApi verisiyle */
+/* Orta Dünya Ansiklopedisi — mudroljub/TolkienApi verisiyle. Türkçe / English */
 (() => {
 "use strict";
+
+// ---------- dil ----------
+let LANG = "tr";
+try { LANG = localStorage.getItem("me-lang") === "en" ? "en" : "tr"; } catch {}
+// Arayüz metinleri Türkçe yazılır; İngilizce karşılıkları burada.
+const EN = {
+  "Karakterler": "Characters", "Karakter": "Character", "Irklar": "Races", "Irk": "Race", "Savaşlar": "Battles", "Savaş": "Battle",
+  "Yerler": "Locations", "Yer": "Location", "Kültürler": "Cultures", "Kültür": "Culture", "Eserler": "Artefacts", "Eser": "Artefact",
+  "Sözler": "Quotes", "Söz": "Quote",
+  "Valar'dan hobbitlere, Orta Dünya'nın kişileri.": "The people of Middle-earth, from the Valar to the hobbits.",
+  "Elfler, İnsanlar, Cüceler ve Arda'nın diğer halkları.": "Elves, Men, Dwarves and the other peoples of Arda.",
+  "Utumno kuşatmasından Yüzük Savaşı'na çarpışmalar.": "Battles from the siege of Utumno to the War of the Ring.",
+  "Krallıklar, şehirler, dağlar, ormanlar ve nehirler.": "Kingdoms, cities, mountains, forests and rivers.",
+  "Hanedanlar, halklar, topluluklar ve gruplar.": "Houses, peoples, fellowships and groups.",
+  "Kılıçlar, yüzükler, mücevherler ve efsanevi nesneler.": "Swords, rings, jewels and legendary objects.",
+  "Yüzüklerin Efendisi'nden akılda kalan sözler.": "Memorable lines from The Lord of the Rings.",
+  "Soy ağacı": "Family tree", "Harita": "Map", "Hükümdarlar": "Rulers", "Harita ve zaman çizgisi": "Map and timeline",
+  "Hükümdar listeleri ve notlar": "Ruler lists and notes",
+  "337 kişi, hanedanlara göre; evlilikler ve çocuklar.": "337 people by house; marriages and children.",
+  "205 olay, üç harita, sürüklenebilir zaman çizgisi.": "205 events, three maps, a draggable timeline.",
+  "Númenor'dan Rohan'a krallar ve kâhyalar.": "Kings and stewards from Númenor to Rohan.",
+  "Bu bölüm şimdilik yalnızca Türkçe.": "This section is currently available in Turkish only.",
+  "Diğer adlar": "Other names", "Unvanlar": "Titles", "Doğum": "Born", "Ölüm": "Died", "Cinsiyet": "Gender", "Eş": "Spouse",
+  "Hüküm": "Rule", "Silah": "Weapon", "Boy": "Height", "Saç": "Hair", "Göz": "Eyes", "Tür": "Type", "Konum": "Position",
+  "Bölgeler": "Regions", "Başlıca yerleşimler": "Major towns", "Başkent": "Capital", "Yönetim": "Governance", "Halklar": "Peoples",
+  "Kuruluş": "Founded", "Ömür / süre": "Lifespan", "Olaylar": "Events", "Tanım": "Description", "Köken": "Origins",
+  "Bilinen kişiler": "Notable people", "Diller": "Languages", "Ayırt edici": "Distinctions", "Ten": "Skin", "Tarih": "Date",
+  "Çatışma": "Conflict", "Sonuç": "Outcome", "Sahibi / ilgili": "Owner / related", "Görünüm": "Appearance", "Kullanım": "Usage", "Kaynak": "Source",
+  "Erkek": "Male", "Kadın": "Female",
+  "Ön zamanlar ve Ağaçlar Yılları": "Before time and the Years of the Trees", "Birinci Çağ": "First Age", "İkinci Çağ": "Second Age",
+  "Üçüncü Çağ": "Third Age", "Dördüncü Çağ": "Fourth Age", "Tarihsiz": "Undated",
+  "Hanedanlar": "Houses", "Cüceler": "Dwarves", "Elfler": "Elves", "Karanlık güçler": "Dark powers", "Hobbitler": "Hobbits",
+  "İnsanlar ve diğerleri": "Men and others", "Belirtilmemiş": "Unspecified", "Grup": "Group", "Çağ": "Age", "Sahibi": "Owner",
+  "Tüm sonuçlar ve metin içinde ara →": "All results and full-text search →", "Sonuç yok.": "No results.", "Metinlerde ara": "Search the texts",
+  "Ana sayfa": "Home", "Ara": "Search", "Orta Dünya": "Middle-earth", "Ansiklopedisi": "Encyclopedia",
+  "Orta Dünya Ansiklopedisi": "Middle-earth Encyclopedia",
+  "{c} karakter, {l} yer, {b} savaş ve fazlası. Her madde birbirine bağlı: bir adı tıklayın, hikâyenin içinde dolaşın.": "{c} characters, {l} locations, {b} battles and more. Every entry is linked: click a name and wander through the story.",
+  "Bir ad, yer ya da eser yazın": "Type a name, place or artefact",
+  "Soy ağacı, harita ve hükümdarlar": "Family tree, maps and rulers", "Ansiklopedi bölümleri": "Encyclopedia sections",
+  "Öne çıkan karakterler": "Featured characters", "Rastgele bir madde": "A random entry", "Başka göster": "Show another",
+  "Başka bir söz": "Another quote", "Yüzüklerin Efendisi": "The Lord of the Rings",
+  "Bu bölümde ara": "Search this section", "Ad ya da kelime": "Name or word", "Metinlerin içinde de ara": "Also search inside texts",
+  "Sırala": "Sort", "A'dan Z'ye": "A to Z", "Z'den A'ya": "Z to A", "En ayrıntılı maddeler": "Most detailed entries",
+  "Doğum tarihine göre": "By date of birth", "Tarihe göre": "By date", "Filtreleri temizle": "Clear filters",
+  "Görünüm seçimi": "View", "Zaman çizgisi": "Timeline", "Kartlar": "Cards", "{n} sonuç": "{n} results", "{n} madde.": "{n} entries.",
+  "Tarih bilinmiyor": "Date unknown", "{n} tane daha göster": "Show {n} more", "Bu filtrelerle sonuç yok.": "No results with these filters.",
+  "{n} söz, {w} konuşmacı. Bir ada dokunarak o kişinin sözlerini süzün.": "{n} quotes, {w} speakers. Tap a name to filter by speaker.",
+  "Hepsi": "All", "Kopyala": "Copy", "Kopyalandı": "Copied", "Kopyalanamadı": "Couldn't copy",
+  "Sözleri ({n})": "Quotes ({n})", "Eserleri": "Artefacts", "Bu ırktan karakterler ({n})": "Characters of this race ({n})",
+  "Bu kültürden karakterler": "Characters of this culture", "Burada geçen savaşlar": "Battles fought here",
+  "Burayla anılan karakterler": "Characters associated with this place", "Burada yaşayan kültürler": "Cultures living here",
+  "Adının geçtiği maddeler ({n})": "Entries that mention this ({n})",
+  "Madde bulunamadı.": "Entry not found.", "Geri": "Back", "Soy ağacında göster →": "Show in family tree →",
+  "İçindekiler": "Contents", "Bu madde için metin yok.": "No text for this entry.",
+  "{t} bilgileri": "{t} details",
+  "Arama": "Search", "{a} ad eşleşmesi, {b} metin eşleşmesi, {c} söz.": "{a} name matches, {b} text matches, {c} quotes.",
+  "Adı eşleşenler": "Name matches", "Metninde geçenler": "Mentioned in text", "Hiçbir şey bulunamadı.": "Nothing found.",
+  "Veri yüklenemedi ({e}). Klasör sürümünü bir sunucuyla açın ya da tek dosyalık sürümü kullanın.": "Could not load data ({e}). Serve the folder version over HTTP or use the single-file build.",
+  "Ara: Galadriel, Moria, Sting…": "Search: Galadriel, Moria, Sting…", "Her yerde ara": "Search everywhere",
+  "Bu maddenin Türkçe çevirisi henüz yok; İngilizce aslı gösteriliyor.": "",
+  "Kaynak: The One Wiki to Rule Them All, sayfa {p}.": "Source: The One Wiki to Rule Them All, page {p}.",
+  "Türkçe çeviri.": "", "Çeviri yok": "",
+  "Arşiv açılıyor…": "Opening the archive…", "Dil": "Language",
+  "Valar, Maiar, Elf, İnsan ve Cüce hanedanları: evlilikler, çocuklar, doğum ve ölüm tarihleri. Bir kişiye dokunun; ataları ve torunları vurgulanır.": "Houses of the Valar, Maiar, Elves, Men and Dwarves: marriages, children, births and deaths. Tap a person to highlight their ancestors and descendants.",
+  "Ön Zamanlar'dan Dördüncü Çağ'a 205 olay. Zaman çizgisini sürükleyin; Arda, Beleriand ve Orta Dünya haritaları onunla birlikte değişir.": "205 events from before time to the Fourth Age. Drag the timeline; the maps of Arda, Beleriand and Middle-earth follow it.",
+  "Númenor, Arnor, Gondor, Kâhyalar, Rohan ve Durin soyu; kaynaklar arasındaki çelişkiler.": "Númenor, Arnor, Gondor, the Stewards, Rohan and Durin's line; conflicts between the sources."
+};
+const T = (s, v) => {
+  let r = LANG === "en" && EN[s] !== undefined ? EN[s] : s;
+  if (v) r = r.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+  return r;
+};
 
 // ---------- yapılandırma ----------
 const TYPES = {
@@ -49,9 +121,9 @@ const RACECOL = { Men: "#e8936a", Elves: "#4fc9a6", Hobbits: "#a9cc6a", Dwarves:
 const RACETR = { Men: "İnsanlar", Elves: "Elfler", Hobbits: "Hobbitler", Dwarves: "Cüceler", Orcs: "Orklar", Valar: "Valar",
   Maiar: "Maiar", "Half-elven": "Yarı-Elfler", Ents: "Entler", Dragons: "Ejderler", "Great Eagles": "Büyük Kartallar",
   Balrogs: "Balroglar", Undead: "Ölümsüzler", Werewolves: "Kurtadamlar", "Great Spiders": "Büyük Örümcekler", Giants: "Devler",
-  "Half-orcs": "Yarı-orklar", Vampires: "Vampirler", Huorns: "Huornlar", Trolls: "Troller", Unknown: "Bilinmiyor", "Great Dogs": "Büyük Köpekler" };
-const GENDERTR = { Male: "Erkek", Female: "Kadın" };
-const TOPHEAD = /^(Biography|History|Etymology|Characteristics|Appearance|Personality|Description|Names?|Other names|Geography|Culture|Powers and abilities|Relationships|Background|Inhabitants|Origins?|Translations.*|Portrayal.*|Other versions.*|Earlier versions.*|In adaptations|Legacy|Aftermath|The Battle|Prelude|Battle|Notes?|Trivia|Genealogy|Family|Language|Gallery|See also|Inspiration|Location|Overview|Behind the scenes)$/i;
+  "Half-orcs": "Yarı-orklar", Vampires: "Vampirler", Huorns: "Huornlar", Trolls: "Troller", Unknown: "Bilinmiyor", "Great Dogs": "Büyük Köpekler",
+  Wizards: "Büyücüler" };
+const TOPHEAD = /^(Biography|History|Etymology|Characteristics|Appearance|Personality|Description|Names?|Other names|Geography|Culture|Powers and abilities|Relationships|Background|Inhabitants|Origins?|Translations.*|Portrayal.*|Other versions.*|Earlier versions.*|In adaptations|Legacy|Aftermath|The Battle|Prelude|Battle|Notes?|Trivia|Genealogy|Family|Language|Gallery|See also|Inspiration|Location|Overview|Behind the scenes|Biyografi|Tarihçe|Etimoloji|Özellikler|Görünüş|Kişilik|Tanım|Adlar|Diğer adlar|Coğrafya|Kültür|Güçler ve yetenekler|İlişkiler|Arka plan|Köken|Çeviriler|Diğer (anlatı|versiyon).*|Erken versiyonlar.*|Uyarlamalar.*|Miras|Sonrası|Savaş|Notlar?|Ayrıca bakınız|Esin kaynağı|Genel bakış|Açıklama|Tarih|Yazıtlar?)$/i;
 const STOP = new Set(["Region", "Void", "Brand", "Wizards", "Demons", "Giants", "Undead", "Unknown", "Fram", "Folde", "Helm", "Durin", "Bard", "Wulf"]);
 
 const ICONS = {
@@ -71,15 +143,29 @@ const icon = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" st
 // ---------- yardımcılar ----------
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("tr").replace(/ı/g, "i")
   .replace(/^(king|queen|lord|lady|the)\s+/, "").replace(/\s+/g, " ").trim();
-const trUpper = s => s.toLocaleUpperCase("tr");
-const fmtN = n => n.toLocaleString("tr-TR");
+const fmtN = n => n.toLocaleString(LANG === "en" ? "en-US" : "tr-TR");
 
 let D = {};                 // tür -> kayıt dizisi
+let TR = { fields: {}, map: {}, quotes: [], text: {}, names: {} };  // Türkçe çeviriler
 const BY = {};              // tür -> id -> kayıt
 const NAMEIX = new Map();   // normalize ad -> [kayıt]
 let LINKRE = null, LINKMAP = null;
+
+// Türkçe modda alan değeri, metin ve söz
+const fv = (it, f) => {
+  const v = it[f];
+  if (!v || LANG !== "tr") return v;
+  if (f === "gender") return T(v === "Male" ? "Erkek" : v === "Female" ? "Kadın" : v);
+  return (TR.fields[it._t] || []).includes(f) ? (TR.map[v] ?? v) : v;
+};
+const trText = it => (TR.text[it._t] || {})[it._id];
+const txt = it => (LANG === "tr" && trText(it)) || it.text || "";
+const qtext = q => ((LANG === "tr" && TR.quotes[+q._id - 1]) || q.text).trim();
+const raceName = r => LANG === "tr" ? (RACETR[r] || r) : r;
+// Türkçe görünen ad (savaş, kültür, eser ve ırk adları); bağlantılar ve adresler özgün adı kullanır
+const dname = it => LANG !== "tr" ? it.name : (TR.names[it._t + ":" + it._id] || (it._t === "races" ? RACETR[it.name] : null) || it.name);
 
 const href = it => `#/${it._t}/${it._id}`;
 const raceCol = r => RACECOL[r] || "#9aa8a3";
@@ -88,8 +174,8 @@ const initials = n => {
   return ((w[0]?.[0] || "") + (w.length > 1 && /^[A-ZÀ-Þ]/.test(w[w.length - 1][0]) ? w[w.length - 1][0] : "")).toUpperCase();
 };
 const dotCol = it => it._t === "characters" ? raceCol(it.race) : ({ races: "#e0b85e", battles: "#e2604c", locations: "#76a35a", cultures: "#7fb2ff", artefacts: "#d9c9a3" }[it._t] || "#9aa8a3");
-const dot = it => `<span class="dot" style="background:${dotCol(it)}">${esc(initials(it.name))}</span>`;
-const chipFor = it => `<a class="chip" href="${href(it)}"><i style="background:${dotCol(it)}"></i>${esc(it.name)}</a>`;
+const dot = it => `<span class="dot" style="background:${dotCol(it)}">${esc(initials(dname(it)))}</span>`;
+const chipFor = it => `<a class="chip" href="${href(it)}"><i style="background:${dotCol(it)}"></i>${esc(dname(it))}</a>`;
 
 function lookup(name, types) {
   const list = NAMEIX.get(norm(name));
@@ -97,7 +183,7 @@ function lookup(name, types) {
   return (types ? list.find(x => types.includes(x._t)) : list[0]) || null;
 }
 
-// Tarihleri tek bir sıralanabilir sayıya çevir (VY/YT < BÇ < İÇ < ÜÇ < DÇ)
+// Tarihleri tek bir sıralanabilir sayıya çevir (VY/YT < BÇ < İÇ < ÜÇ < DÇ). Ham (İngilizce) değer üzerinde çalışır.
 const MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december";
 function eraKey(s) {
   if (!s) return null;
@@ -142,7 +228,7 @@ function inline(raw, ctx) {
     .replace(/'''/g, "")
     // BÜYÜK HARFLİ madde başlıklarını (GALADRIEL was…) küçük başlık harfine çevir
     .replace(/\b([A-ZÀ-ÞĀ-Ž][A-ZÀ-ÞĀ-Ž'’-]{2,}(?:\s+[A-ZÀ-ÞĀ-Ž][A-ZÀ-ÞĀ-Ž'’-]+)*)\b/g, (m) => {
-      if (/^[IVXLCDM]+$/.test(m) || /^(FA|SA|TA|FO|YT|VY|BBC|IPA|LOTR|TV|DVD|USA|UK|II|III)$/.test(m)) return m;
+      if (/^[IVXLCDM]+$/.test(m) || /^(FA|SA|TA|FO|YT|VY|BBC|IPA|LOTR|TV|DVD|USA|UK|II|III|AY|BÇ|İÇ|ÜÇ|DÇ)$/.test(m)) return m;
       const t = m.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
       return `<strong>${t}</strong>`;
     });
@@ -166,11 +252,11 @@ function renderText(text, self) {
     const one = lines.join(" ").replace(/\s+/g, " ").trim();
     // tablo kalıntıları
     if (/^[-\s]{8,}$/.test(one) || /^-{3,}/.test(one)) return;
-    const isHead = lines.length === 1 && one.length < 64 && !/[.,;:!?”"]$/.test(one) && /^[A-Z\[]/.test(one) && !first && !/^\[/.test(one);
+    const isHead = lines.length === 1 && one.length < 64 && !/[.,;:!?”"]$/.test(one) && /^[\p{Lu}\[]/u.test(one) && !first && !/^\[/.test(one);
     if (isHead) {
       const h = one.replace(/^=+|=+$/g, "").trim();
-      const lvl = TOPHEAD.test(h) || !lastWasHead && toc.length === 0 ? 2 : (lastWasHead ? 3 : 2);
-      const id = "s-" + toc.length;
+      const lvl = TOPHEAD.test(h) || !lastWasHead ? 2 : 3;
+      const id = "s-" + toc.length + "-" + out.length;
       if (lvl === 2) toc.push({ id, h });
       out.push(`<h${lvl} id="${id}">${esc(h)}</h${lvl}>`);
       lastWasHead = true; return;
@@ -187,10 +273,15 @@ const snippet = (t, n = 170) => {
 };
 
 // ---------- veri yükleme ----------
+const TRTEXT = ["characters", "races", "battles", "locations", "cultures", "artefacts"];
 async function load() {
   if (window.ME_DATA) return window.ME_DATA;
+  const get = async (p, fb) => { try { const r = await fetch(p); if (!r.ok) return fb; return await r.json(); } catch { return fb; } };
   const out = {};
   await Promise.all(ORDER.map(async k => { const r = await fetch(`data/${k}.json`); out[k] = await r.json(); }));
+  const f = await get("data/tr/fields.json", { fields: {}, map: {} });
+  out.tr = { fields: f.fields, map: f.map, quotes: await get("data/tr/quotes.json", []), text: {}, names: await get("data/tr/names.json", {}) };
+  await Promise.all(TRTEXT.map(async k => { out.tr.text[k] = await get(`data/tr/text/${k}.json`, {}); }));
   return out;
 }
 function index() {
@@ -218,24 +309,45 @@ function index() {
   ["artefacts", "battles", "cultures", "races", "locations", "characters"].forEach(t => D[t].forEach(it => {
     const n = it.name;
     if (n.length >= 4 && !STOP.has(n) && /^\p{Lu}/u.test(n)) LINKMAP.set(n, it);
+    const tn = (TR.names || {})[t + ":" + it._id] || (t === "races" ? RACETR[n] : null);
+    if (tn && tn !== n && tn.length >= 5 && !LINKMAP.has(tn)) LINKMAP.set(tn.replace(/\s*\(.*\)$/, ""), it);
   }));
   const names = [...LINKMAP.keys()].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   LINKRE = new RegExp(`(^|[^\\p{L}\\p{N}])(${names.join("|")})(?![\\p{L}\\p{N}])`, "gu");
 }
 
-// ---------- üst menü ----------
+// ---------- üst menü ve dil ----------
 function nav(active) {
-  $("#nav").innerHTML = ORDER.map(t => `<a href="#/${t}" class="${t === active ? "on" : ""}">${TYPES[t].tr}</a>`).join("")
+  $("#nav").innerHTML = ORDER.map(t => `<a href="#/${t}" class="${t === active ? "on" : ""}">${T(TYPES[t].tr)}</a>`).join("")
     + '<span class="sep" aria-hidden="true"></span>'
-    + Object.entries(ARDAV).map(([k, v]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${v.tr}</a>`).join("");
+    + Object.entries(ARDAV).map(([k, v]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${T(v.tr)}</a>`).join("");
+}
+function chrome() {
+  document.documentElement.lang = LANG;
+  $("#gq").placeholder = T("Ara: Galadriel, Moria, Sting…");
+  document.querySelector(".gsearch .sr").textContent = T("Her yerde ara");
+  document.querySelector(".brand span").textContent = T("Orta Dünya");
+  document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
+  const ft = $("#foot");
+  if (ft) ft.innerHTML = LANG === "en"
+    ? `Data: <a href="https://github.com/mudroljub/TolkienApi">mudroljub/TolkienApi</a>. Entry texts come from The One Wiki to Rule Them All (Fandom) and are licensed CC BY-SA. Quotes are from J.R.R. Tolkien's <i>The Lord of the Rings</i>.`
+    : `Veri: <a href="https://github.com/mudroljub/TolkienApi">mudroljub/TolkienApi</a>. Madde metinleri The One Wiki to Rule Them All (Fandom) kaynaklıdır ve CC BY-SA lisanslıdır; Türkçe çeviriler bu sitenindir. Sözler J.R.R. Tolkien'in <i>Yüzüklerin Efendisi</i> eserindendir.`;
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem("me-lang", l); } catch {}
+  chrome(); route(true);
 }
 function showArda(k) {
   const v = ARDAV[k]; if (!v) return;
   nav(k);
   const wasHidden = $("#arda").hidden;
   $("#app").hidden = true; $("#arda").hidden = false;
-  $("#ardacrumb").textContent = v.h; $("#ardah1").textContent = v.h; $("#ardap").textContent = v.p;
-  document.title = v.h + " · Orta Dünya Ansiklopedisi";
+  $("#ardacrumb").textContent = T(v.h); $("#ardah1").textContent = T(v.h);
+  $("#ardap").textContent = T(v.p) + (LANG === "en" ? " " + T("Bu bölüm şimdilik yalnızca Türkçe.") : "");
+  document.querySelector("#arda .crumbs a").textContent = T("Ana sayfa");
+  document.title = T(v.h) + " · " + T("Orta Dünya Ansiklopedisi");
   if (wasHidden) window.scrollTo(0, 0);
 }
 window.ME_SHOW_ARDA = showArda;
@@ -246,7 +358,7 @@ function searchAll(q, limit = 12) {
   if (k.length < 2) return [];
   const res = [];
   ORDER.filter(t => t !== "quotes").forEach(t => D[t].forEach(it => {
-    const n = norm(it.name), o = norm(it.other_names || "");
+    const n = norm(it.name), o = norm(it.other_names || "") + " " + norm(dname(it)) + " " + norm((TR.names || {})[it._t + ":" + it._id] || "");
     let s = 0;
     if (n === k) s = 100; else if (n.startsWith(k)) s = 80; else if (n.includes(" " + k)) s = 60; else if (n.includes(k)) s = 45; else if (o.includes(k)) s = 30;
     if (s) res.push({ it, s: s + (t === "characters" ? 3 : 0) + Math.min(5, (it.text || "").length / 4000) });
@@ -259,9 +371,9 @@ function gResults() {
   if (norm(q).length < 2) { box.hidden = true; return; }
   const r = searchAll(q);
   gsel = -1;
-  box.innerHTML = r.length ? r.map(it => `<a href="${href(it)}">${dot(it)}<span>${esc(it.name)}</span><small>${TYPES[it._t].one}${it.race ? " · " + esc(RACETR[it.race] || it.race) : ""}</small></a>`).join("")
-    + `<a href="#/ara/${encodeURIComponent(q)}"><span>Tüm sonuçlar ve metin içinde ara →</span></a>`
-    : `<div class="empty">Sonuç yok. <a href="#/ara/${encodeURIComponent(q)}">Metinlerde ara</a></div>`;
+  box.innerHTML = r.length ? r.map(it => `<a href="${href(it)}">${dot(it)}<span>${esc(dname(it))}</span><small>${T(TYPES[it._t].one)}${it.race ? " · " + esc(raceName(it.race)) : ""}</small></a>`).join("")
+    + `<a href="#/ara/${encodeURIComponent(q)}"><span>${T("Tüm sonuçlar ve metin içinde ara →")}</span></a>`
+    : `<div class="empty">${T("Sonuç yok.")} <a href="#/ara/${encodeURIComponent(q)}">${T("Metinlerde ara")}</a></div>`;
   box.hidden = false;
 }
 function bindSearch() {
@@ -282,6 +394,7 @@ function bindSearch() {
   });
   document.addEventListener("click", e => { if (!e.target.closest(".gres,.gsearch")) $("#gres").hidden = true; });
   $("#gres").addEventListener("click", e => { if (e.target.closest("a")) closeG(); });
+  $("#lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 }
 function closeG() { $("#gres").hidden = true; $("#gq").blur(); }
 
@@ -291,14 +404,14 @@ function home() {
   const counts = ORDER.map(t => [t, D[t].length]);
   const feat = ["Gandalf", "Galadriel", "Aragorn", "Frodo Baggins", "Lúthien", "Fëanor", "Túrin", "Sauron", "Elrond", "Thorin", "Melkor", "Éowyn", "Eowyn", "Legolas", "Gimli", "Beren"]
     .map(n => D.characters.find(c => c.name === n)).filter(Boolean).slice(0, 12);
-  const ringTxt = "ORTA DÜNYA · ARDA · AMAN · BİRİNCİ ÇAĞ · İKİNCİ ÇAĞ · ÜÇÜNCÜ ÇAĞ · ";
+  const ringTxt = LANG === "en" ? "MIDDLE-EARTH · ARDA · AMAN · FIRST AGE · SECOND AGE · THIRD AGE · " : "ORTA DÜNYA · ARDA · AMAN · BİRİNCİ ÇAĞ · İKİNCİ ÇAĞ · ÜÇÜNCÜ ÇAĞ · ";
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap">
     <div>
-      <h1>Orta Dünya<br><em>Ansiklopedisi</em></h1>
-      <p class="lead">${fmtN(D.characters.length)} karakter, ${fmtN(D.locations.length)} yer, ${fmtN(D.battles.length)} savaş ve fazlası. Her madde birbirine bağlı: bir adı tıklayın, hikâyenin içinde dolaşın.</p>
-      <form class="bigsearch" id="bigs"><input id="bq" type="search" placeholder="Bir ad, yer ya da eser yazın" aria-label="Ara"><button>Ara</button></form>
-      <div class="stats">${counts.map(([t, n]) => `<a href="#/${t}"><b>${fmtN(n)}</b><span>${TYPES[t].tr}</span></a>`).join("")}</div>
+      <h1>${T("Orta Dünya")}<br><em>${T("Ansiklopedisi")}</em></h1>
+      <p class="lead">${T("{c} karakter, {l} yer, {b} savaş ve fazlası. Her madde birbirine bağlı: bir adı tıklayın, hikâyenin içinde dolaşın.", { c: fmtN(D.characters.length), l: fmtN(D.locations.length), b: fmtN(D.battles.length) })}</p>
+      <form class="bigsearch" id="bigs"><input id="bq" type="search" placeholder="${T("Bir ad, yer ya da eser yazın")}" aria-label="${T("Ara")}"><button>${T("Ara")}</button></form>
+      <div class="stats">${counts.map(([t, n]) => `<a href="#/${t}"><b>${fmtN(n)}</b><span>${T(TYPES[t].tr)}</span></a>`).join("")}</div>
     </div>
     <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
       <defs><radialGradient id="rg" cx="50%" cy="40%"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".55" stop-color="#e0b85e"/><stop offset="1" stop-color="#7c5714"/></radialGradient>
@@ -311,14 +424,14 @@ function home() {
   </div></section>
   <div class="wrap">
     <section class="sec"><div class="qday" id="qday"></div></section>
-    <section class="sec"><h2>Soy ağacı, harita ve hükümdarlar</h2><div class="cats">${Object.entries(ARDAV).map(([k, v]) => `<a class="cat tool" href="#/${k}">${icon(v.icon)}<div><h3>${v.h}</h3><p>${v.d}</p></div></a>`).join("")}</div></section>
-    <section class="sec"><h2>Ansiklopedi bölümleri</h2><div class="cats">${ORDER.map(t => `<a class="cat" href="#/${t}">${icon(TYPES[t].icon)}<div><h3>${TYPES[t].tr}</h3><p><span class="n">${fmtN(D[t].length)}</span> · ${TYPES[t].desc}</p></div></a>`).join("")}</div></section>
-    <section class="sec"><h2>Öne çıkan karakterler</h2><div class="feat">${feat.map(cardHTML).join("")}</div></section>
-    <section class="sec"><h2>Rastgele bir madde</h2><div class="feat" id="rnd"></div><button class="more" id="rndb">Başka göster</button></section>
+    <section class="sec"><h2>${T("Soy ağacı, harita ve hükümdarlar")}</h2><div class="cats">${Object.entries(ARDAV).map(([k, v]) => `<a class="cat tool" href="#/${k}">${icon(v.icon)}<div><h3>${T(v.h)}</h3><p>${T(v.d)}</p></div></a>`).join("")}</div></section>
+    <section class="sec"><h2>${T("Ansiklopedi bölümleri")}</h2><div class="cats">${ORDER.map(t => `<a class="cat" href="#/${t}">${icon(TYPES[t].icon)}<div><h3>${T(TYPES[t].tr)}</h3><p><span class="n">${fmtN(D[t].length)}</span> · ${T(TYPES[t].desc)}</p></div></a>`).join("")}</div></section>
+    <section class="sec"><h2>${T("Öne çıkan karakterler")}</h2><div class="feat">${feat.map(cardHTML).join("")}</div></section>
+    <section class="sec"><h2>${T("Rastgele bir madde")}</h2><div class="feat" id="rnd"></div><button class="more" id="rndb">${T("Başka göster")}</button></section>
   </div>`;
   const showQ = () => {
     const q = D.quotes[Math.floor(Math.random() * D.quotes.length)];
-    $("#qday").innerHTML = `<div><blockquote>${esc(q.text.trim())}</blockquote><cite>— ${q._who ? `<a href="${href(q._who)}">${esc(q.character)}</a>` : esc(q.character)}, <i>${esc(q.source)}</i></cite></div><button id="qn">Başka bir söz</button>`;
+    $("#qday").innerHTML = `<div><blockquote>${esc(qtext(q))}</blockquote><cite>— ${q._who ? `<a href="${href(q._who)}">${esc(q.character)}</a>` : esc(q.character)}, <i>${T("Yüzüklerin Efendisi")}</i></cite></div><button id="qn">${T("Başka bir söz")}</button>`;
     $("#qn").onclick = showQ;
   };
   const showR = () => {
@@ -333,22 +446,22 @@ function home() {
 
 function sub(it) {
   switch (it._t) {
-    case "characters": return [RACETR[it.race] || it.race, it.culture].filter(Boolean).join(" · ");
-    case "battles": return [it.date, it.location].filter(Boolean).join(" · ");
-    case "locations": return [it.type, it.position].filter(Boolean).join(" · ").slice(0, 90);
+    case "characters": return [raceName(it.race), it.culture].filter(Boolean).join(" · ");
+    case "battles": return [fv(it, "date"), it.location].filter(Boolean).join(" · ");
+    case "locations": return [fv(it, "type"), fv(it, "position")].filter(Boolean).join(" · ").slice(0, 90);
     case "artefacts": return [it.character, it.location].filter(Boolean).join(" · ");
-    case "races": case "cultures": return (it.other_names || it.origins || "").slice(0, 90);
+    case "races": case "cultures": return (it.other_names || fv(it, "origins") || "").slice(0, 90);
   }
   return "";
 }
 function life(it) {
-  const b = (it.birth || "").split(/[(;]/)[0].trim(), d = (it.death || "").split(/[(;]/)[0].trim();
+  const b = (fv(it, "birth") || "").split(/[(;]/)[0].trim(), d = (fv(it, "death") || "").split(/[(;]/)[0].trim();
   if (!b && !d) return "";
   return `${b || "?"} – ${d || "?"}`.slice(0, 60);
 }
 function cardHTML(it) {
   const l = it._t === "characters" ? life(it) : "";
-  return `<a class="card" href="${href(it)}">${dot(it)}<div><h3>${esc(it.name)}</h3><p>${esc(sub(it))}${l ? `<br>${esc(l)}` : ""}</p>${it._t !== "characters" ? `<p class="sn">${esc(snippet(it.text, 140))}</p>` : ""}</div></a>`;
+  return `<a class="card" href="${href(it)}">${dot(it)}<div><h3>${esc(dname(it))}</h3><p>${esc(sub(it))}${l ? `<br>${esc(l)}` : ""}</p>${it._t !== "characters" ? `<p class="sn">${esc(snippet(txt(it), 140))}</p>` : ""}</div></a>`;
 }
 
 // liste durumları (her tür için hatırlanır)
@@ -359,11 +472,11 @@ function listState(t) {
 }
 function facetsFor(t) {
   if (t === "characters") return [
-    { key: "race", label: "Irk", get: it => it.race, tr: v => RACETR[v] || v, col: v => raceCol(v) },
-    { key: "gender", label: "Cinsiyet", get: it => it.gender, tr: v => GENDERTR[v] || v }];
-  if (t === "locations") return [{ key: "type", label: "Tür", get: it => it.type ? it.type.replace(/^(\w)/, c => c.toUpperCase()).replace(/Mountain Range/i, "Mountain range") : "Belirtilmemiş", tr: v => v }];
-  if (t === "cultures") return [{ key: "kind", label: "Grup", get: it => cultureKind(it), tr: v => v }];
-  if (t === "battles") return [{ key: "era", label: "Çağ", get: it => { const k = eraKey(it.date); return k == null ? "Tarihsiz" : eraName(k); }, tr: v => v }];
+    { key: "race", label: "Irk", get: it => it.race, tr: v => raceName(v), col: v => raceCol(v) },
+    { key: "gender", label: "Cinsiyet", get: it => it.gender, tr: v => T(v === "Male" ? "Erkek" : v === "Female" ? "Kadın" : v) }];
+  if (t === "locations") return [{ key: "type", label: "Tür", get: it => it.type || "", tr: v => v ? (LANG === "tr" ? (TR.map[v] ?? v) : v) : T("Belirtilmemiş") }];
+  if (t === "cultures") return [{ key: "kind", label: "Grup", get: it => cultureKind(it), tr: v => T(v) }];
+  if (t === "battles") return [{ key: "era", label: "Çağ", get: it => { const k = eraKey(it.date); return k == null ? "Tarihsiz" : eraName(k); }, tr: v => T(v) }];
   if (t === "artefacts") return [{ key: "own", label: "Sahibi", get: it => it.character, tr: v => v }];
   return [];
 }
@@ -381,51 +494,51 @@ function list(t) {
   if (t === "quotes") return quotes();
   const S = listState(t), F = facetsFor(t);
   $("#app").innerHTML = `
-  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">Ana sayfa</a> / ${TYPES[t].tr}</div><h1>${TYPES[t].tr}</h1><p>${TYPES[t].desc} ${fmtN(D[t].length)} madde.</p></div></section>
+  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / ${T(TYPES[t].tr)}</div><h1>${T(TYPES[t].tr)}</h1><p>${T(TYPES[t].desc)} ${T("{n} madde.", { n: fmtN(D[t].length) })}</p></div></section>
   <div class="wrap listgrid">
     <aside class="filters">
-      <div><h3>Bu bölümde ara</h3><input type="search" id="lq" value="${esc(S.q)}" placeholder="Ad ya da kelime"></div>
-      <label style="display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--mut)"><input type="checkbox" id="lfull" ${S.full ? "checked" : ""}> Metinlerin içinde de ara</label>
-      <div><h3>Sırala</h3><select id="lsort">
-        <option value="az">A'dan Z'ye</option><option value="za">Z'den A'ya</option><option value="rich">En ayrıntılı maddeler</option>
-        ${t === "characters" || t === "battles" ? `<option value="date">${t === "characters" ? "Doğum tarihine göre" : "Tarihe göre"}</option>` : ""}
+      <div><h3>${T("Bu bölümde ara")}</h3><input type="search" id="lq" value="${esc(S.q)}" placeholder="${T("Ad ya da kelime")}"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--mut)"><input type="checkbox" id="lfull" ${S.full ? "checked" : ""}> ${T("Metinlerin içinde de ara")}</label>
+      <div><h3>${T("Sırala")}</h3><select id="lsort">
+        <option value="az">${T("A'dan Z'ye")}</option><option value="za">${T("Z'den A'ya")}</option><option value="rich">${T("En ayrıntılı maddeler")}</option>
+        ${t === "characters" || t === "battles" ? `<option value="date">${T(t === "characters" ? "Doğum tarihine göre" : "Tarihe göre")}</option>` : ""}
       </select></div>
       ${F.map((f, fi) => {
         const cnt = {};
-        D[t].forEach(it => { const v = f.get(it); if (v) cnt[v] = (cnt[v] || 0) + 1; });
+        D[t].forEach(it => { const v = f.get(it); if (v || t === "locations") cnt[v] = (cnt[v] || 0) + 1; });
         const vals = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
         const top = t === "artefacts" ? vals.slice(0, 18) : t === "locations" ? vals.slice(0, 24) : vals;
-        return `<div><h3>${f.label}</h3><div class="fchips" data-f="${fi}">${top.map(([v, n]) => `<button aria-pressed="${(fi ? S.facet2 : S.facet).has(v)}" data-v="${esc(v)}">${f.col ? `<i style="background:${f.col(v)}"></i>` : ""}${esc(f.tr(v))} <span>${n}</span></button>`).join("")}</div></div>`;
+        return `<div><h3>${T(f.label)}</h3><div class="fchips" data-f="${fi}">${top.map(([v, n]) => `<button aria-pressed="${(fi ? S.facet2 : S.facet).has(v)}" data-v="${esc(v)}">${f.col ? `<i style="background:${f.col(v)}"></i>` : ""}${esc(f.tr(v))} <span>${n}</span></button>`).join("")}</div></div>`;
       }).join("")}
-      <button class="more" id="lreset" style="margin:0">Filtreleri temizle</button>
+      <button class="more" id="lreset" style="margin:0">${T("Filtreleri temizle")}</button>
     </aside>
-    <div><div class="count"><span id="lcount"></span>${t === "battles" ? `<div class="toggle" role="group" aria-label="Görünüm"><button data-v="time" aria-pressed="${S.view === "time"}">Zaman çizgisi</button><button data-v="grid" aria-pressed="${S.view === "grid"}">Kartlar</button></div>` : ""}</div><div id="lout"></div></div>
+    <div><div class="count"><span id="lcount"></span>${t === "battles" ? `<div class="toggle" role="group" aria-label="${T("Görünüm seçimi")}"><button data-v="time" aria-pressed="${S.view === "time"}">${T("Zaman çizgisi")}</button><button data-v="grid" aria-pressed="${S.view === "grid"}">${T("Kartlar")}</button></div>` : ""}</div><div id="lout"></div></div>
   </div>`;
   $("#lsort").value = S.sort;
   const draw = () => {
     const k = norm(S.q);
     let items = D[t].filter(it => {
-      if (k && !(norm(it.name).includes(k) || norm(it.other_names || "").includes(k) || (S.full && norm(it.text).includes(k)))) return false;
+      if (k && !(norm(it.name).includes(k) || norm(dname(it)).includes(k) || norm(it.other_names || "").includes(k) || (S.full && (norm(it.text).includes(k) || norm(trText(it)).includes(k))))) return false;
       if (F[0] && S.facet.size && !S.facet.has(F[0].get(it))) return false;
       if (F[1] && S.facet2.size && !S.facet2.has(F[1].get(it))) return false;
       return true;
     });
-    const cmp = (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+    const cmp = (a, b) => dname(a).localeCompare(dname(b), LANG, { sensitivity: "base" });
     if (S.sort === "az") items.sort(cmp);
     else if (S.sort === "za") items.sort((a, b) => cmp(b, a));
     else if (S.sort === "rich") items.sort((a, b) => b.text.length - a.text.length);
     else if (S.sort === "date") items.sort((a, b) => (eraKey(t === "characters" ? a.birth : a.date) ?? 1e9) - (eraKey(t === "characters" ? b.birth : b.date) ?? 1e9) || cmp(a, b));
-    $("#lcount").textContent = `${fmtN(items.length)} sonuç`;
+    $("#lcount").textContent = T("{n} sonuç", { n: fmtN(items.length) });
     if (t === "battles" && S.view === "time") {
       const groups = {};
       items.slice().sort((a, b) => (eraKey(a.date) ?? 1e9) - (eraKey(b.date) ?? 1e9)).forEach(it => {
         const kk = eraKey(it.date); const g = kk == null ? "Tarihsiz" : eraName(kk); (groups[g] = groups[g] || []).push(it);
       });
-      $("#lout").innerHTML = `<div class="tline">${Object.entries(groups).map(([g, arr]) => `<h3>${esc(g)}</h3>` + arr.map(it => `<div class="tev"><a class="card" href="${href(it)}"><span class="d">${esc(it.date || "Tarih bilinmiyor")}</span><h3>${esc(it.name)}</h3><p>${esc(it.location || "")}${it.outcome ? " · " + esc(it.outcome.slice(0, 120)) : ""}</p></a></div>`).join("")).join("")}</div>`;
+      $("#lout").innerHTML = `<div class="tline">${Object.entries(groups).map(([g, arr]) => `<h3>${esc(T(g))}</h3>` + arr.map(it => `<div class="tev"><a class="card" href="${href(it)}"><span class="d">${esc(fv(it, "date") || T("Tarih bilinmiyor"))}</span><h3>${esc(dname(it))}</h3><p>${esc(it.location || "")}${it.outcome ? " · " + esc(fv(it, "outcome").slice(0, 120)) : ""}</p></a></div>`).join("")).join("")}</div>`;
       return;
     }
-    $("#lout").innerHTML = items.length ? `<div class="cards">${items.slice(0, S.shown).map(cardHTML).join("")}</div>${items.length > S.shown ? `<button class="more" id="lmore">${fmtN(Math.min(60, items.length - S.shown))} tane daha göster</button>` : ""}`
-      : `<p style="color:var(--mut)">Bu filtrelerle sonuç yok.</p>`;
+    $("#lout").innerHTML = items.length ? `<div class="cards">${items.slice(0, S.shown).map(cardHTML).join("")}</div>${items.length > S.shown ? `<button class="more" id="lmore">${T("{n} tane daha göster", { n: fmtN(Math.min(60, items.length - S.shown)) })}</button>` : ""}`
+      : `<p style="color:var(--mut)">${T("Bu filtrelerle sonuç yok.")}</p>`;
     const m = $("#lmore"); if (m) m.onclick = () => { S.shown += 60; draw(); };
   };
   $("#lq").oninput = e => { S.q = e.target.value; S.shown = 60; draw(); };
@@ -447,35 +560,35 @@ function quotes() {
   const S = listState("quotes");
   const who = [...new Set(D.quotes.map(q => q.character))].sort();
   $("#app").innerHTML = `
-  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">Ana sayfa</a> / Sözler</div><h1>Sözler</h1><p>${D.quotes.length} söz, ${who.length} konuşmacı. Bir ada dokunarak o kişinin sözlerini süzün.</p></div></section>
+  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / ${T("Sözler")}</div><h1>${T("Sözler")}</h1><p>${T("{n} söz, {w} konuşmacı. Bir ada dokunarak o kişinin sözlerini süzün.", { n: D.quotes.length, w: who.length })}</p></div></section>
   <div class="wrap" style="padding-top:20px">
-    <div class="fchips" id="qf" style="margin-bottom:18px"><button data-v="" aria-pressed="${!S.who}">Hepsi</button>${who.map(w => `<button data-v="${esc(w)}" aria-pressed="${S.who === w}">${esc(w)} <span>${D.quotes.filter(q => q.character === w).length}</span></button>`).join("")}</div>
+    <div class="fchips" id="qf" style="margin-bottom:18px"><button data-v="" aria-pressed="${!S.who}">${T("Hepsi")}</button>${who.map(w => `<button data-v="${esc(w)}" aria-pressed="${S.who === w}">${esc(w)} <span>${D.quotes.filter(q => q.character === w).length}</span></button>`).join("")}</div>
     <div class="quotes" id="qout"></div>
   </div>`;
   const draw = () => {
-    $("#qout").innerHTML = D.quotes.filter(q => !S.who || q.character === S.who).map(q => `<figure class="qcard"><blockquote>${esc(q.text.trim())}</blockquote><cite>${q._who ? `<a href="${href(q._who)}">${esc(q.character)}</a>` : esc(q.character)}<button data-copy="${q._id}">Kopyala</button></cite></figure>`).join("");
+    $("#qout").innerHTML = D.quotes.filter(q => !S.who || q.character === S.who).map(q => `<figure class="qcard"><blockquote>${esc(qtext(q))}</blockquote><cite>${q._who ? `<a href="${href(q._who)}">${esc(q.character)}</a>` : esc(q.character)}<button data-copy="${q._id}">${T("Kopyala")}</button></cite></figure>`).join("");
   };
   $("#qf").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.who = b.dataset.v; $("#qf").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); };
   $("#qout").onclick = async e => {
     const b = e.target.closest("[data-copy]"); if (!b) return;
     const q = BY.quotes[b.dataset.copy];
-    try { await navigator.clipboard.writeText(`“${q.text.trim()}” — ${q.character}`); b.textContent = "Kopyalandı"; } catch { b.textContent = "Kopyalanamadı"; }
-    setTimeout(() => (b.textContent = "Kopyala"), 1600);
+    try { await navigator.clipboard.writeText(`“${qtext(q)}” — ${q.character}`); b.textContent = T("Kopyalandı"); } catch { b.textContent = T("Kopyalanamadı"); }
+    setTimeout(() => (b.textContent = T("Kopyala")), 1600);
   };
   draw();
 }
 
 // alan değerini bağlantılı hale getir
-function fieldHTML(key, val) {
-  if (key === "race") { const r = lookup(val, ["races"]); return r ? chipFor(r) : esc(RACETR[val] || val); }
-  if (key === "gender") return esc(GENDERTR[val] || val);
+function fieldHTML(it, key) {
+  const val = it[key];
+  if (key === "race") { const r = lookup(val, ["races"]); return r ? chipFor(r) : esc(raceName(val)); }
   const types = LINKFIELD[key];
-  if (!types) return esc(val);
+  if (!types) return esc(fv(it, key));
   const whole = lookup(val, types);
   if (whole) return chipFor(whole);
   const parts = String(val).split(/,\s*/);
   if (parts.length === 1) return esc(val);
-  return parts.map(p => { const it = lookup(p, types); return it ? chipFor(it) : esc(p); }).join(key === "characters" || key === "locations" || key === "cultures" ? " " : ", ");
+  return parts.map(p => { const x = lookup(p, types); return x ? chipFor(x) : esc(p); }).join(key === "characters" || key === "locations" || key === "cultures" ? " " : ", ");
 }
 function related(it) {
   const out = [];
@@ -484,55 +597,58 @@ function related(it) {
   const chips = arr => arr.length ? `<div class="list">${arr.map(chipFor).join("")}</div>` : "";
   if (it._t === "characters") {
     const qs = D.quotes.filter(q => q._who === it);
-    if (qs.length) out.push(box(`Sözleri (${qs.length})`, `<div class="qs">${qs.map(q => `<blockquote>${esc(q.text.trim())}</blockquote>`).join("")}</div>`));
+    if (qs.length) out.push(box(T("Sözleri ({n})", { n: qs.length }), `<div class="qs">${qs.map(q => `<blockquote>${esc(qtext(q))}</blockquote>`).join("")}</div>`));
     const first = norm(name.split(" ")[0]);
-    out.push(box("Eserleri", chips(D.artefacts.filter(a => { const c = norm(a.character); return c === k || c === first; }))));
-    if (it.spouse) { /* infobox'ta */ }
+    out.push(box(T("Eserleri"), chips(D.artefacts.filter(a => { const c = norm(a.character); return c === k || c === first; }))));
   }
-  if (it._t === "races") out.push(box(`Bu ırktan karakterler (${D.characters.filter(c => c.race === name).length})`, chips(D.characters.filter(c => c.race === name).sort((a, b) => b.text.length - a.text.length).slice(0, 40))));
-  if (it._t === "cultures") out.push(box("Bu kültürden karakterler", chips(D.characters.filter(c => norm(c.culture) === k))));
+  if (it._t === "races") { const cs = D.characters.filter(c => c.race === name); out.push(box(T("Bu ırktan karakterler ({n})", { n: cs.length }), chips(cs.sort((a, b) => b.text.length - a.text.length).slice(0, 40)))); }
+  if (it._t === "cultures") out.push(box(T("Bu kültürden karakterler"), chips(D.characters.filter(c => norm(c.culture) === k))));
   if (it._t === "locations") {
-    out.push(box("Burada geçen savaşlar", chips(D.battles.filter(b => norm(b.location) === k))));
-    out.push(box("Burayla anılan karakterler", chips(D.characters.filter(c => norm(c.location || "").split(/,\s*/).includes(k)))));
-    out.push(box("Burada yaşayan kültürler", chips(D.cultures.filter(c => norm(c.locations || "").split(/,\s*/).includes(k)))));
+    out.push(box(T("Burada geçen savaşlar"), chips(D.battles.filter(b => norm(b.location) === k))));
+    out.push(box(T("Burayla anılan karakterler"), chips(D.characters.filter(c => norm(c.location || "").split(/,\s*/).includes(k)))));
+    out.push(box(T("Burada yaşayan kültürler"), chips(D.cultures.filter(c => norm(c.locations || "").split(/,\s*/).includes(k)))));
   }
   // geri bağlantılar: adı metninde geçen diğer maddeler
   if (name.length >= 4 && !STOP.has(name)) {
     const re = new RegExp(`(^|[^\\p{L}])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u");
     const back = ["characters", "locations", "battles", "cultures", "artefacts", "races"].flatMap(t => D[t]).filter(x => x !== it && re.test(x.text));
-    if (back.length) out.push(box(`Adının geçtiği maddeler (${back.length})`, chips(back.sort((a, b) => b.text.length - a.text.length).slice(0, 30))));
+    if (back.length) out.push(box(T("Adının geçtiği maddeler ({n})", { n: back.length }), chips(back.sort((a, b) => b.text.length - a.text.length).slice(0, 30))));
   }
   return out.join("");
 }
 function detail(t, id) {
   nav(t);
   const it = BY[t]?.[id];
-  if (!it) { $("#app").innerHTML = `<div class="wrap"><p class="loading">Madde bulunamadı. <a href="#/${t}">${TYPES[t]?.tr || "Geri"}</a></p></div>`; return; }
-  const { html, toc } = renderText(it.text, it);
+  if (!it) { $("#app").innerHTML = `<div class="wrap"><p class="loading">${T("Madde bulunamadı.")} <a href="#/${t}">${TYPES[t] ? T(TYPES[t].tr) : T("Geri")}</a></p></div>`; return; }
+  const translated = LANG === "tr" && !!trText(it);
+  const { html, toc } = renderText(txt(it), it);
   const fields = (FIELDS[t] || []).filter(f => it[f] && f !== "other_names");
-  const arr = D[t].slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const arr = D[t].slice().sort((a, b) => dname(a).localeCompare(dname(b), LANG, { sensitivity: "base" }));
   const i = arr.indexOf(it), prev = arr[i - 1], next = arr[i + 1];
   const tags = [];
-  if (t === "characters") { const r = lookup(it.race, ["races"]); tags.push(r ? chipFor(r) : `<span class="chip">${esc(it.race)}</span>`); if (it.culture) { const c = lookup(it.culture, ["cultures"]); tags.push(c ? chipFor(c) : `<span class="chip">${esc(it.culture)}</span>`); } }
-  if (t === "characters" && ME2ARDA[it._id]) tags.push(`<a class="chip tree" href="#/soy-agaci/${ME2ARDA[it._id]}">Soy ağacında göster →</a>`);
-  if (t === "battles" && it.date) tags.push(`<span class="chip"><b>Tarih</b> ${esc(it.date)}</span>`);
-  if (t === "locations" && it.type) tags.push(`<span class="chip">${esc(it.type)}</span>`);
+  if (t === "characters") { const r = lookup(it.race, ["races"]); tags.push(r ? chipFor(r) : `<span class="chip">${esc(raceName(it.race))}</span>`); if (it.culture) { const c = lookup(it.culture, ["cultures"]); tags.push(c ? chipFor(c) : `<span class="chip">${esc(it.culture)}</span>`); } }
+  if (t === "characters" && ME2ARDA[it._id]) tags.push(`<a class="chip tree" href="#/soy-agaci/${ME2ARDA[it._id]}">${T("Soy ağacında göster →")}</a>`);
+  if (t === "battles" && it.date) tags.push(`<span class="chip"><b>${T("Tarih")}</b> ${esc(fv(it, "date"))}</span>`);
+  if (t === "locations" && it.type) tags.push(`<span class="chip">${esc(fv(it, "type"))}</span>`);
+  const note = LANG === "tr" && !translated ? `<p class="trnote">${T("Bu maddenin Türkçe çevirisi henüz yok; İngilizce aslı gösteriliyor.")}</p>` : "";
   $("#app").innerHTML = `
   <section class="dhead"><div class="wrap">
-    <div class="crumbs"><a href="#/">Ana sayfa</a> / <a href="#/${t}">${TYPES[t].tr}</a></div>
-    <h1>${esc(it.name)}</h1>
+    <div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / <a href="#/${t}">${T(TYPES[t].tr)}</a></div>
+    <h1>${esc(dname(it))}</h1>
+    ${dname(it) !== it.name ? `<p class="aka">${esc(it.name)}</p>` : ""}
     ${it.other_names ? `<p class="aka">${esc(it.other_names)}</p>` : ""}
     ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
   </div></section>
   <div class="wrap dgrid">
     <article>
-      ${toc.length >= 3 ? `<nav class="toc" aria-label="İçindekiler"><b>İçindekiler</b>${toc.map(x => `<a href="#s" data-s="${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : ""}
-      <div class="art">${html || "<p>Bu madde için metin yok.</p>"}</div>
-      <p style="color:var(--mut);font-size:14px;margin-top:24px">Kaynak: The One Wiki to Rule Them All, sayfa ${esc(it.lotr_page_id)} · Metin İngilizce aslındadır.</p>
-      <div class="pn">${prev ? `<a href="${href(prev)}">← ${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a href="${href(next)}">${esc(next.name)} →</a>` : ""}</div>
+      ${note}
+      ${toc.length >= 3 ? `<nav class="toc" aria-label="${T("İçindekiler")}"><b>${T("İçindekiler")}</b>${toc.map(x => `<a href="#s" data-s="${x.id}">${esc(x.h)}</a>`).join("")}</nav>` : ""}
+      <div class="art"${!translated && LANG === "tr" ? ' lang="en"' : ""}>${html || `<p>${T("Bu madde için metin yok.")}</p>`}</div>
+      <p style="color:var(--mut);font-size:14px;margin-top:24px">${T("Kaynak: The One Wiki to Rule Them All, sayfa {p}.", { p: esc(it.lotr_page_id) })} ${translated ? T("Türkçe çeviri.") : ""}</p>
+      <div class="pn">${prev ? `<a href="${href(prev)}">← ${esc(dname(prev))}</a>` : "<span></span>"}${next ? `<a href="${href(next)}">${esc(dname(next))} →</a>` : ""}</div>
     </article>
     <aside class="side">
-      ${fields.length ? `<section class="box"><h2>${TYPES[t].one} bilgileri</h2><dl>${fields.map(f => `<dt>${LABELS[f] || f}</dt><dd>${fieldHTML(f, it[f])}</dd>`).join("")}</dl></section>` : ""}
+      ${fields.length ? `<section class="box"><h2>${T("{t} bilgileri", { t: T(TYPES[t].one) })}</h2><dl>${fields.map(f => `<dt>${T(LABELS[f] || f)}</dt><dd>${fieldHTML(it, f)}</dd>`).join("")}</dl></section>` : ""}
       ${related(it)}
     </aside>
   </div>`;
@@ -543,20 +659,20 @@ function searchPage(q) {
   nav("");
   const k = norm(q);
   const byName = searchAll(q, 60);
-  const inText = k.length >= 3 ? ORDER.filter(t => t !== "quotes").flatMap(t => D[t]).filter(it => !byName.includes(it) && norm(it.text).includes(k)).slice(0, 120) : [];
-  const qs = D.quotes.filter(x => norm(x.text).includes(k) || norm(x.character).includes(k));
+  const inText = k.length >= 3 ? ORDER.filter(t => t !== "quotes").flatMap(t => D[t]).filter(it => !byName.includes(it) && (norm(it.text).includes(k) || norm(trText(it)).includes(k))).slice(0, 120) : [];
+  const qs = D.quotes.filter(x => norm(qtext(x)).includes(k) || norm(x.text).includes(k) || norm(x.character).includes(k));
   $("#app").innerHTML = `
-  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">Ana sayfa</a> / Arama</div><h1>“${esc(q)}”</h1><p>${byName.length} ad eşleşmesi, ${inText.length}${inText.length === 120 ? "+" : ""} metin eşleşmesi, ${qs.length} söz.</p></div></section>
+  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / ${T("Arama")}</div><h1>“${esc(q)}”</h1><p>${T("{a} ad eşleşmesi, {b} metin eşleşmesi, {c} söz.", { a: byName.length, b: inText.length + (inText.length === 120 ? "+" : ""), c: qs.length })}</p></div></section>
   <div class="wrap">
-    ${byName.length ? `<section class="sec"><h2>Adı eşleşenler</h2><div class="cards">${byName.map(cardHTML).join("")}</div></section>` : ""}
-    ${qs.length ? `<section class="sec"><h2>Sözler</h2><div class="quotes">${qs.map(x => `<figure class="qcard"><blockquote>${esc(x.text.trim())}</blockquote><cite>${x._who ? `<a href="${href(x._who)}">${esc(x.character)}</a>` : esc(x.character)}</cite></figure>`).join("")}</div></section>` : ""}
-    ${inText.length ? `<section class="sec"><h2>Metninde geçenler</h2><div class="cards">${inText.map(cardHTML).join("")}</div></section>` : ""}
-    ${!byName.length && !inText.length && !qs.length ? `<p class="loading">Hiçbir şey bulunamadı.</p>` : ""}
+    ${byName.length ? `<section class="sec"><h2>${T("Adı eşleşenler")}</h2><div class="cards">${byName.map(cardHTML).join("")}</div></section>` : ""}
+    ${qs.length ? `<section class="sec"><h2>${T("Sözler")}</h2><div class="quotes">${qs.map(x => `<figure class="qcard"><blockquote>${esc(qtext(x))}</blockquote><cite>${x._who ? `<a href="${href(x._who)}">${esc(x.character)}</a>` : esc(x.character)}</cite></figure>`).join("")}</div></section>` : ""}
+    ${inText.length ? `<section class="sec"><h2>${T("Metninde geçenler")}</h2><div class="cards">${inText.map(cardHTML).join("")}</div></section>` : ""}
+    ${!byName.length && !inText.length && !qs.length ? `<p class="loading">${T("Hiçbir şey bulunamadı.")}</p>` : ""}
   </div>`;
 }
 
 // ---------- yönlendirme ----------
-function route() {
+function route(keepScroll) {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   const [a, ...rest] = h.split("/");
   const b = rest.join("/");
@@ -574,15 +690,17 @@ function route() {
   else if (TYPES[a] && b) detail(a, b);
   else if (TYPES[a]) list(a);
   else home();
-  window.scrollTo(0, 0);
-  const m = $("main h1"); document.title = (m && a ? m.textContent + " · " : "") + "Orta Dünya Ansiklopedisi";
+  if (keepScroll !== true) window.scrollTo(0, 0);
+  const m = $("main h1"); document.title = (m && a ? m.textContent + " · " : "") + T("Orta Dünya Ansiklopedisi");
 }
 
+chrome();
+$("#app").innerHTML = `<p class="loading">${T("Arşiv açılıyor…")}</p>`;
 load().then(d => {
-  D = d; index(); nav(""); bindSearch();
+  D = d; TR = d.tr || TR; index(); nav(""); bindSearch();
   Object.entries(window.ARDA2ME || {}).forEach(([aid, cid]) => { ME2ARDA[cid] = aid; });
-  addEventListener("hashchange", route); route();
+  addEventListener("hashchange", () => route()); route();
 }).catch(err => {
-  $("#app").innerHTML = `<p class="loading">Veri yüklenemedi (${esc(err.message)}). Klasör sürümünü bir sunucuyla açın ya da tek dosyalık sürümü kullanın.</p>`;
+  $("#app").innerHTML = `<p class="loading">${T("Veri yüklenemedi ({e}). Klasör sürümünü bir sunucuyla açın ya da tek dosyalık sürümü kullanın.", { e: esc(err.message) })}</p>`;
 });
 })();

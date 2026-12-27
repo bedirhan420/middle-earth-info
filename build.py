@@ -1,6 +1,12 @@
 import json,os
 os.makedirs('dist',exist_ok=True)
 D={k:json.load(open(f'data/{k}.json')) for k in ['characters','races','battles','locations','cultures','artefacts','quotes']}
+f=json.load(open('data/tr/fields.json'))
+TRT={}
+for k in ['characters','races','battles','locations','cultures','artefacts']:
+    p=f'data/tr/text/{k}.json'
+    TRT[k]=json.load(open(p)) if os.path.exists(p) else {}
+D['tr']={'fields':f['fields'],'map':f['map'],'quotes':json.load(open('data/tr/quotes.json')),'text':TRT,'names':json.load(open('data/tr/names.json'))}
 html=open('index.html').read()
 safe=lambda s:s.replace('</script','<\\/script')
 data=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('<!--','<\\!--')

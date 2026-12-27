@@ -179,3 +179,8 @@ a.chip:hover{border-color:var(--gold)}
 .chip.tree{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#1b1407);font-weight:700}
 #nav .sep{width:1px;background:rgba(255,255,255,.15);margin:6px 4px;flex:none}
 #arda td:nth-child(3){white-space:nowrap}
+/* dil seçimi ve çeviri notu */
+.lang{display:flex;border:1px solid #2d4247;border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:#c9d3cf;font-weight:700;font-size:13.5px;padding:7px 11px;min-height:38px;min-width:42px}
+.lang button[aria-pressed=true]{background:#e0b85e;color:#1b1407}
+.trnote{font-size:14.5px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:9px 13px;margin:0 0 18px}
