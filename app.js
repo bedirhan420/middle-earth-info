@@ -404,7 +404,6 @@ function home() {
   const counts = ORDER.map(t => [t, D[t].length]);
   const feat = ["Gandalf", "Galadriel", "Aragorn", "Frodo Baggins", "Lúthien", "Fëanor", "Túrin", "Sauron", "Elrond", "Thorin", "Melkor", "Éowyn", "Eowyn", "Legolas", "Gimli", "Beren"]
     .map(n => D.characters.find(c => c.name === n)).filter(Boolean).slice(0, 12);
-  const ringTxt = LANG === "en" ? "MIDDLE-EARTH · ARDA · AMAN · FIRST AGE · SECOND AGE · THIRD AGE · " : "ORTA DÜNYA · ARDA · AMAN · BİRİNCİ ÇAĞ · İKİNCİ ÇAĞ · ÜÇÜNCÜ ÇAĞ · ";
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap">
     <div>
@@ -415,11 +414,11 @@ function home() {
     </div>
     <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
       <defs><radialGradient id="rg" cx="50%" cy="40%"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".55" stop-color="#e0b85e"/><stop offset="1" stop-color="#7c5714"/></radialGradient>
-      <path id="rp" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
+      <filter id="fire" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feFlood flood-color="#ff3b00" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       <circle cx="200" cy="200" r="120" fill="none" stroke="url(#rg)" stroke-width="34"/>
       <circle cx="200" cy="200" r="137" fill="none" stroke="#e0b85e" stroke-width=".8" opacity=".5"/>
       <circle cx="200" cy="200" r="103" fill="none" stroke="#7c5714" stroke-width="1.5" opacity=".7"/>
-      <g class="spin"><text><textPath href="#rp">${ringTxt.repeat(2)}</textPath></text></g>
+      <g class="spin"><path class="tw" d="${window.RING_TENGWAR || ""}"/></g>
     </svg>
   </div></section>
   <div class="wrap">

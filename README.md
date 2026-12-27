@@ -41,3 +41,7 @@ Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türk�
 ## Kaynak ve lisans
 
 Madde metinleri The One Wiki to Rule Them All (lotr.fandom.com) sitesinden alınmıştır ve CC BY-SA lisanslıdır. Sözler J.R.R. Tolkien'in *Yüzüklerin Efendisi* eserindendir. Soy ağacı ve zaman çizgisi verileri Silmarillion, Yüzüklerin Efendisi ekleri, Bitmemiş Öyküler ve Orta Dünya Tarihi esas alınarak derlenmiştir.
+
+## Ana sayfadaki yüzük
+
+Halkanın üstünde dönen yazı, Kara Lisan sözcükleriyle kurulmuş özgün bir cümledir (*ash nazg búbhosh burzum-ishi agh lugbúrz ghâsh-ishi*: “karanlıkta tek büyük yüzük, ateşte Kara Kule”). Tengwar harfleriyle yazılmıştır. Harfler Tengwar Annatar fontundan (Johan Winge, ticari olmayan kullanım için ücretsiz) `tools/ring_tengwar.py` ile SVG çizgilerine çevrilir; font sayfaya gömülmez. Çeviri kriskowal/tengwar ile genel kullanım kipinde yapıldı.
