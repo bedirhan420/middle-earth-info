@@ -1,0 +1,111 @@
+#arda{--silver:light-dark(#3f5c85,#c3d2e8);--sea:light-dark(#c6d6e8,#0b1d31);--land:light-dark(#e4e8d4,#1d281f);--mtn:light-dark(#6c6850,#a8a184);--riv:light-dark(#4682b4,#4f8fc8);--wood:light-dark(#a6c08f,#2f4b2b);--war:light-dark(#b8322c,#ff6b5e);--life:light-dark(#3f5c85,#b9c9e4);--found:light-dark(#8d6a10,#e3be5c);--cos:light-dark(#6a4fc4,#b59cff)}
+#arda button{cursor:pointer}
+
+#arda .tab{display:none}
+#arda .tab.on{display:block}
+#arda #agac .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px clamp(14px,3vw,32px)}
+#arda .bar select,#arda .bar input{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:16px}
+#arda .bar input{flex:1 1 220px}
+#arda .bar select{flex:0 1 330px}
+#arda .btn{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700}
+#arda .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--mut);padding:0 clamp(14px,3vw,32px) 8px}
+#arda .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#arda .legend .ln{width:22px;height:0;border-top:2px dashed var(--gold);border-radius:0;vertical-align:3px}
+#arda .tree-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100vh - 140px);min-height:520px;border-top:1px solid var(--line)}
+#arda #tree{width:100%;height:100%;touch-action:none;cursor:grab;display:block;background:radial-gradient(ellipse at 50% 0,light-dark(#fff,#111a33),var(--bg) 70%)}
+#arda #tree:active{cursor:grabbing}
+#arda #tg.anim{transition:transform .55s ease}
+#arda .nd rect.b{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+#arda .nd text{fill:var(--ink);font-family:"Alegreya Sans",sans-serif}
+#arda .nd .nm{font-weight:700;font-size:13.5px}
+#arda .nd .dt{font-size:11.5px;fill:var(--mut)}
+#arda .nd{cursor:pointer}
+#arda .nd.ctx{opacity:.55}
+#arda .ed{fill:none;stroke:var(--mut);stroke-width:1.3;opacity:.7}
+#arda .ed.gap{stroke-dasharray:3 4}
+#arda .un{fill:var(--gold)}
+#arda .kin{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:5 5;opacity:.55}
+#arda svg.dim .nd:not(.hl){opacity:.22}
+#arda svg.dim .ed:not(.hl),#arda svg.dim .kin{opacity:.1}
+#arda .ed.hl{stroke:var(--gold);stroke-width:2.2;opacity:1}
+#arda .nd.sel rect.b{stroke:var(--gold);stroke-width:3}
+#arda .nd.hl rect.b{stroke:var(--gold)}
+#arda aside#info{border-left:1px solid var(--line);overflow:auto;padding:16px 18px;background:var(--card)}
+#arda #info h2{font-size:24px}
+#arda #info .aka{color:var(--mut);font-style:italic;margin:4px 0 10px}
+#arda #info dl{display:grid;grid-template-columns:7em 1fr;gap:4px 10px;margin:10px 0;font-size:15px}
+#arda #info dt{color:var(--mut)}
+#arda #info dd{margin:0}
+#arda .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;margin:2px 3px 2px 0;font-size:14px;min-height:30px}
+#arda .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#arda #info h3{font-size:14px;margin:14px 0 6px;color:var(--gold);font-family:"Alegreya Sans";font-weight:700}
+#arda #info p{margin:6px 0}
+#arda .evl button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0;font-size:14.5px}
+#arda .evl b{color:var(--gold);font-weight:700;margin-right:6px}
+#arda .hint{color:var(--mut);font-size:14.5px}
+@media(max-width:860px){#arda .tree-wrap{grid-template-columns:1fr;height:auto}
+#arda #tree{height:62vh}
+#arda aside#info{border-left:0;border-top:1px solid var(--line);max-height:none}}
+#arda #harita{padding:12px clamp(14px,3vw,32px) 24px}
+#arda .mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#arda .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#arda .seg button{background:var(--card);border:0;padding:8px 12px;min-height:44px;font-weight:700;color:var(--mut)}
+#arda .seg button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#111)}
+#arda .mapbar label{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:15px;min-height:44px}
+#arda .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+#arda #map{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:var(--sea)}
+#arda #map .land{fill:var(--land);stroke:light-dark(#8e9a7c,#3d4b3a);stroke-width:1.2}
+#arda #map .water{fill:var(--sea);stroke:light-dark(#8e9a7c,#3d4b3a)}
+#arda #map .ice{fill:light-dark(#f4f8fc,#c9d6e6);opacity:.8}
+#arda #map .mtn{fill:none;stroke:var(--mtn);stroke-width:1.4}
+#arda #map .riv{fill:none;stroke:var(--riv);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#arda #map .wood{fill:var(--wood);opacity:.55}
+#arda #map .rl{fill:var(--mut);font-family:Cinzel,serif;font-size:13px;letter-spacing:.08em;text-anchor:middle;pointer-events:none}
+#arda #map .rl.big{font-size:22px;opacity:.7}
+#arda #map .rl.it{font-family:"Alegreya Sans";font-style:italic;letter-spacing:0;font-size:13px}
+#arda .mk circle.d{fill:var(--mut);opacity:.45;transition:r .25s}
+#arda .mk text{font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;opacity:0;pointer-events:none;font-weight:700}
+#arda .mk{cursor:pointer}
+#arda .mk.on circle.d{fill:var(--gold);opacity:1}
+#arda .mk.on text,#arda .mk:hover text,#arda .mk.sel text{opacity:1}
+#arda .mk.sel circle.r{fill:none;stroke:var(--war);stroke-width:2.5;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{r:6;opacity:1}100%{r:26;opacity:0}}
+#arda #card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;align-self:start}
+#arda #card h3{font-size:21px;margin:4px 0 6px}
+#arda #card .dl{color:var(--gold);font-weight:700}
+#arda #card p{margin:6px 0}
+#arda #card .loc{color:var(--mut);font-size:14px}
+#arda .tlhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:16px 0 6px}
+#arda #now{font-family:Cinzel,serif;font-size:26px;color:var(--gold)}
+#arda #now small{font-family:"Alegreya Sans";font-size:14px;color:var(--mut);margin-left:8px}
+#arda .jumps{display:flex;flex-wrap:wrap;gap:6px}
+#arda .jumps button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:700}
+#arda #tl{position:relative;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:grab;user-select:none;-webkit-user-select:none;scrollbar-width:thin}
+#arda #tl.drag{cursor:grabbing}
+#arda #track{position:relative;height:360px}
+#arda .band{position:absolute;top:0;height:28px;display:flex;align-items:center;padding-left:10px;font-family:Cinzel,serif;font-weight:700;font-size:13px;color:#10131c;white-space:nowrap;overflow:hidden;border-right:2px solid var(--card)}
+#arda .tick{position:absolute;top:28px;height:332px;border-left:1px solid var(--line);font-size:11px;color:var(--mut);padding-left:3px;pointer-events:none}
+#arda .ev{position:absolute;display:flex;align-items:center;gap:5px;height:26px;max-width:210px;padding:0 9px 0 0;border:0;background:none;font-size:13px;white-space:nowrap;text-align:left;color:var(--ink)}
+#arda .ev i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--found);border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+#arda .ev span{overflow:hidden;text-overflow:ellipsis;background:light-dark(rgba(255,255,255,.88),rgba(19,27,47,.88));padding:2px 6px;border-radius:6px}
+#arda .ev.c-w i{background:var(--war)}
+#arda .ev.c-b i{background:var(--life)}
+#arda .ev.c-c i{background:var(--cos)}
+#arda .ev.sel span{outline:2px solid var(--gold)}
+#arda .ev:hover span{background:light-dark(#fff,#1f2a45)}
+#arda #cline{position:sticky;left:50%;top:0;width:0;height:360px;border-left:2px solid var(--gold);z-index:3;pointer-events:none;margin-bottom:-360px;display:block}
+#arda .cats{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mut);margin-top:8px}
+#arda .cats i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:860px){#arda .mapgrid{grid-template-columns:1fr}}
+#arda #listeler{padding:16px clamp(14px,3vw,32px) 40px}
+#arda .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+#arda .lists section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#arda .lists h2{font-size:20px;margin-bottom:8px}
+#arda table{width:100%;border-collapse:collapse;font-size:14.5px}
+#arda td,#arda th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#arda th{color:var(--mut);font-weight:500}
+#arda td:first-child{color:var(--mut);width:2.2em}
+#arda td button{background:none;border:0;padding:0;font-weight:700;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#arda .notes{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:900px}
+#arda .notes h2{font-size:22px;margin-bottom:8px}
+#arda .notes li{margin:6px 0}

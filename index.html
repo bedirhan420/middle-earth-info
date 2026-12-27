@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orta Dünya Ansiklopedisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="arda.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2.6" opacity=".7"/></svg><span>Orta Dünya</span></a>
+  <nav id="nav" aria-label="Bölümler"></nav>
+  <label class="gsearch"><span class="sr">Her yerde ara</span><input id="gq" type="search" placeholder="Ara: Galadriel, Moria, Sting…" autocomplete="off"></label>
+  <div id="gres" class="gres" hidden></div>
+</header>
+<main id="app"><p class="loading">Arşiv açılıyor…</p></main>
+<div id="arda" hidden>
+<section class="phead slim"><div class="wrap"><div class="crumbs"><a href="#/">Ana sayfa</a> / <span id="ardacrumb"></span></div><h1 id="ardah1"></h1><p id="ardap"></p></div></section>
+<section id="agac" class="tab" role="tabpanel">
+  <div class="bar">
+    <select id="view" aria-label="Görünüm"></select>
+    <input id="q" list="names" placeholder="Kişi ara: Lúthien, Elrond, Thorin…" aria-label="Kişi ara">
+    <datalist id="names"></datalist>
+    <button class="btn" id="fit">Tümünü sığdır</button>
+    <button class="btn" id="zin" aria-label="Yakınlaştır">+</button>
+    <button class="btn" id="zout" aria-label="Uzaklaştır">−</button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="tree-wrap">
+    <svg id="tree" aria-label="Soy ağacı"><g id="tg"></g></svg>
+    <aside id="info"><p class="hint" id="loading">Ağaç yükleniyor…</p></aside>
+  </div>
+</section>
+
+<section id="harita" class="tab" role="tabpanel">
+  <div class="mapbar">
+    <div class="seg" id="mapsel"></div>
+    <label><input type="checkbox" id="auto" checked> Haritayı çağa göre otomatik değiştir</label>
+  </div>
+  <div class="mapgrid">
+    <svg id="map" role="img" aria-label="Harita"></svg>
+    <div id="card"><p class="hint">Zaman çizgisini sağa sola sürükleyin. Görünen olayların yerleri haritada altın renkle yanar. Bir olaya ya da haritadaki bir noktaya dokunun.</p></div>
+  </div>
+  <div class="tlhead">
+    <div id="now"></div>
+    <div class="jumps" id="jumps"></div>
+    <div class="jumps"><button id="tzout" aria-label="Zaman çizgisini daralt">− Daralt</button><button id="tzin" aria-label="Zaman çizgisini genişlet">+ Genişlet</button></div>
+  </div>
+  <div id="tl"><div id="cline"></div><div id="track"></div></div>
+  <div class="cats"><span><i style="background:var(--cos)"></i>Kozmik / Valar</span><span><i style="background:var(--war)"></i>Savaş ve yıkım</span><span><i style="background:var(--life)"></i>Doğum, ölüm, evlilik</span><span><i style="background:var(--found)"></i>Kuruluş ve diğer</span><span>Çağların ölçeği farklıdır: her çağ kendi bandında, Yüzük Savaşı ise ay ay açılmış olarak gösterilir.</span></div>
+</section>
+
+<section id="listeler" class="tab" role="tabpanel">
+  <div class="lists" id="lists"></div>
+  <div class="notes">
+    <h2>Kaynaklar, tarih sistemi ve çelişkiler</h2>
+    <ul>
+      <li><b>Kısaltmalar:</b> AY = Ağaçlar Yılları (Valinor yılı; biri yaklaşık 9,6 güneş yılı), BÇ = Birinci Çağ, İÇ = İkinci Çağ, ÜÇ = Üçüncü Çağ, DÇ = Dördüncü Çağ. “~” yaklaşık tarih demektir. Ağaçlar Yılları tarihleri “Aman Yıllıkları” ve “Gri Yıllıklar”dan (Orta Dünya Tarihi X–XI) alınmıştır.</li>
+      <li><b>Gil-galad:</b> Yayımlanan Silmarillion'da Fingon'un oğludur (ağaçta düz çizgi). Tolkien'in son yazılarında Angrod'un oğlu Orodreth'in oğludur (kesik altın çizgi).</li>
+      <li><b>Orodreth:</b> Silmarillion'da Finarfin'in oğlu; geç yazılarda Angrod'un oğlu. Ağaç yayımlanan metni izler.</li>
+      <li><b>Celebrimbor:</b> Silmarillion ve ekler Curufin'in oğlu der; geç bir notta Fëanor soyundan olmayan bir Teler zanaatkâr olarak düşünülmüştür.</li>
+      <li><b>Amrod:</b> Silmarillion'da ikiziyle Sirion Limanları'nda ölür; geç bir metinde Losgar'da gemiler yakılırken yandığı anlatılır.</li>
+      <li><b>Celeborn:</b> Bitmemiş Öyküler'e göre Elmo'nun torunu Galadhon'un oğludur; başka bir versiyonda Teler bir prens (Teleporno) olarak Aman'dan gelir.</li>
+      <li><b>Finwë'nin kızları (Findis, Írimë/Lalwen)</b> ve <b>Argon</b> yalnızca Orta Dünya Tarihi XII'deki geç soy kütüklerinde geçer.</li>
+      <li><b>Túrin ve Niënor:</b> Gri Yıllıklar'a göre BÇ 499'da ölürler; Húrin'in salıverilişi BÇ 500 ve Thingol'ün ölümü ~502'dir. Bazı kaynaklar bu olayları bir iki yıl farklı verir.</li>
+      <li><b>Tar-Ardamin:</b> Bitmemiş Öyküler'in listesinde bulunur, Ek A'nın kısa listesinde yoktur.</li>
+      <li>Hükümdar listelerindeki Arnor, Arthedain, Dúnedain Reisleri ve Gondor tarihleri Ek A'daki ölüm yıllarıdır; Ek A bu kralların çoğu için doğum yılı vermez. Kâhyalar ağaçta değil, burada listelenmiştir; aralarındaki her geçiş babadan oğula değildir.</li>
+    </ul>
+  </div>
+</section>
+</div>
+<footer class="foot">
+  <p>Veri: <a href="https://github.com/mudroljub/TolkienApi">mudroljub/TolkienApi</a>. Metinler The One Wiki to Rule Them All (Fandom) kaynaklıdır ve CC BY-SA lisanslıdır. Sözler J.R.R. Tolkien'in <i>Yüzüklerin Efendisi</i> eserindendir.</p>
+</footer>
+<script src="vendor-dagre.min.js"></script>
+<script src="arda-links.js"></script>
+<script src="arda.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
