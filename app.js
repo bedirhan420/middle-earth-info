@@ -586,8 +586,9 @@ function fieldHTML(it, key) {
   const whole = lookup(val, types);
   if (whole) return chipFor(whole);
   const parts = String(val).split(/,\s*/);
-  if (parts.length === 1) return esc(val);
-  return parts.map(p => { const x = lookup(p, types); return x ? chipFor(x) : esc(p); }).join(key === "characters" || key === "locations" || key === "cultures" ? " " : ", ");
+  const tv = p => esc(LANG === "tr" ? (TR.map[p.trim()] ?? p) : p);
+  if (parts.length === 1) return tv(val);
+  return parts.map(p => { const x = lookup(p, types); return x ? chipFor(x) : tv(p); }).join(key === "characters" || key === "locations" || key === "cultures" ? " " : ", ");
 }
 function related(it) {
   const out = [];
