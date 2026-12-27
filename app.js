@@ -227,7 +227,7 @@ function inline(raw, ctx) {
     .replace(/(^|[\s(“"'])_([^_\n]{1,80}?)_(?=[\s.,;:!?)”"']|$)/g, "$1<i>$2</i>")
     .replace(/'''/g, "")
     // BÜYÜK HARFLİ madde başlıklarını (GALADRIEL was…) küçük başlık harfine çevir
-    .replace(/\b([A-ZÀ-ÞĀ-Ž][A-ZÀ-ÞĀ-Ž'’-]{2,}(?:\s+[A-ZÀ-ÞĀ-Ž][A-ZÀ-ÞĀ-Ž'’-]+)*)\b/g, (m) => {
+    .replace(/(?<![\p{L}\p{N}])(\p{Lu}[\p{Lu}'’-]{2,}(?:\s+\p{Lu}[\p{Lu}'’-]+)*)(?![\p{L}\p{N}])/gu, (m) => {
       if (/^[IVXLCDM]+$/.test(m) || /^(FA|SA|TA|FO|YT|VY|BBC|IPA|LOTR|TV|DVD|USA|UK|II|III|AY|BÇ|İÇ|ÜÇ|DÇ)$/.test(m)) return m;
       const t = m.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
       return `<strong>${t}</strong>`;
