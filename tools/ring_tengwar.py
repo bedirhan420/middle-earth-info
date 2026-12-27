@@ -8,23 +8,46 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
-font_path, keys = sys.argv[1], sys.argv[2]
+import argparse, os, subprocess, shutil
+ap = argparse.ArgumentParser(description="Yüzük halkası için Tengwar yazısını SVG çizgilerine çevirir.")
+ap.add_argument("font", help="tengwar-annatar.ttf yolu")
+g = ap.add_mutually_exclusive_group(required=True)
+g.add_argument("--latin", help="Latin harfli metin; kriskowal/tengwar ile otomatik çevrilir")
+g.add_argument("--latin-file", help="Latin harfli metnin bulunduğu dosya")
+g.add_argument("--keys-file", help="Hazır Tengwar Annatar tuş dizisinin bulunduğu dosya")
+ap.add_argument("--max-height", type=float, default=40, help="Harflerin en fazla yüksekliği, uzun harfler dahil (halka bandı 34)")
+args = ap.parse_args()
+font_path = args.font
+if args.keys_file:
+    keys = open(args.keys_file, encoding="utf-8").read().strip()
+else:
+    latin = args.latin if args.latin else open(args.latin_file, encoding="utf-8").read().strip()
+    gu = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(font_path))), "general-use.js")
+    js = "const gu=require(process.argv[1]);process.stdout.write(gu.transcribe(process.argv[2],{plain:true}))"
+    keys = subprocess.run(["node", "-e", js, gu, latin], capture_output=True, text=True, check=True).stdout.strip()
+print("tuş dizisi:", keys, file=sys.stderr)
 f = TTFont(font_path); gs = f.getGlyphSet(); cmap = f.getBestCmap(); upm = f['head'].unitsPerEm
-seq = []
-x = 0
-sep = ' '
-for ch in keys + sep*3:
-    g = cmap.get(ord(ch))
-    if g is None: print('eksik', repr(ch), file=sys.stderr); continue
-    seq.append((g, x)); x += gs[g].width
+unit = []
+for ch in keys + "  ·  ":
+    gname = cmap.get(ord(ch))
+    if gname is None: print('eksik karakter, atlandı:', repr(ch), file=sys.stderr); continue
+    unit.append(gname)
+bp = BoundsPen(gs)
+for gname in set(unit): gs[gname].draw(bp)
+ymin, ymax = bp.bounds[1], bp.bounds[3]
+R = 120.0
+w1 = sum(gs[n].width for n in unit)
+# kısa metin dev görünmesin: harf yüksekliği sınırı aşılıyorsa metni tekrarla
+reps = max(1, math.ceil((2*math.pi*R/w1) * (ymax-ymin) / args.max_height))
+print('tekrar sayısı', reps, file=sys.stderr)
+seq = []; x = 0
+for _ in range(reps):
+    for gname in unit:
+        seq.append((gname, x)); x += gs[gname].width
 total = x
 R = 120.0           # halkanın orta çizgisi
 C = 2*math.pi*R
 s = C/total         # bütün çevreyi dolduracak ölçek
-# dikey konum: glif y-kutusunu bant ortasına hizala
-bp = BoundsPen(gs)
-for g,_ in seq: gs[g].draw(bp)
-ymin, ymax = bp.bounds[1], bp.bounds[3]
 mid = (ymin+ymax)/2
 print('ölçek', s, 'yükseklik', (ymax-ymin)*s, file=sys.stderr)
 paths = []
@@ -52,5 +75,5 @@ d = ' '.join(paths)
 # sayıları kısalt
 import re
 d = re.sub(r'-?\d+\.\d+', lambda m: f"{float(m.group()):.1f}".rstrip('0').rstrip('.'), d)
-open('ring-tengwar.js','w').write('window.RING_TENGWAR=' + json.dumps(d) + ';\n')
+open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ring-tengwar.js'),'w').write('window.RING_TENGWAR=' + json.dumps(d) + ';\n')
 print(len(d), file=sys.stderr)

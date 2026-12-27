@@ -45,3 +45,14 @@ Madde metinleri The One Wiki to Rule Them All (lotr.fandom.com) sitesinden alın
 ## Ana sayfadaki yüzük
 
 Halkanın üstünde dönen yazı, Kara Lisan sözcükleriyle kurulmuş özgün bir cümledir (*ash nazg búbhosh burzum-ishi agh lugbúrz ghâsh-ishi*: “karanlıkta tek büyük yüzük, ateşte Kara Kule”). Tengwar harfleriyle yazılmıştır. Harfler Tengwar Annatar fontundan (Johan Winge, ticari olmayan kullanım için ücretsiz) `tools/ring_tengwar.py` ile SVG çizgilerine çevrilir; font sayfaya gömülmez. Çeviri kriskowal/tengwar ile genel kullanım kipinde yapıldı.
+
+### Yüzükteki yazıyı değiştirmek
+
+```bash
+mkdir -p /tmp/tw && (cd /tmp/tw && npm pack tengwar && tar xzf tengwar-*.tgz)
+pip install fonttools
+# metni bir dosyaya yazın (tırnak sorunlarını önler), sonra:
+python3 tools/ring_tengwar.py /tmp/tw/package/tengwar-annatar/tengwar-annatar.ttf --latin-file metin.txt
+```
+
+Hazır bir Tengwar Annatar tuş diziniz varsa `--keys-file dizi.txt` kullanın. Kısa metinler halkayı dolduracak kadar kendiliğinden tekrarlanır; harf boyu `--max-height` ile ayarlanır.
