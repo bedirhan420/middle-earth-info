@@ -75,5 +75,16 @@ d = ' '.join(paths)
 # sayıları kısalt
 import re
 d = re.sub(r'-?\d+\.\d+', lambda m: f"{float(m.group()):.1f}".rstrip('0').rstrip('.'), d)
+# bandın içine sığdır: yarıçap yönünde basıklaştır (band 40 birim, kenarlardan pay bırak)
+v=list(map(float,re.findall(r'-?\d+(?:\.\d+)?',d)))
+rs=sorted(math.hypot(v[i]-200,v[i+1]-200)-R for i in range(0,len(v),2)); k=len(rs)
+fit=min(1,17.0/max(-rs[k//500],rs[-k//500],1e-9))
+out=[]
+for i in range(0,len(v),2):
+    px,py=v[i]-200,v[i+1]-200; r=math.hypot(px,py) or 1; r2=R+(r-R)*fit
+    out+=[200+px*r2/r,200+py*r2/r]
+it=iter(out)
+d=re.sub(r'-?\d+(?:\.\d+)?',lambda m: f"{next(it):.1f}".rstrip('0').rstrip('.'),d)
+print('basıklık',round(fit,2),file=sys.stderr)
 open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'ring-tengwar.js'),'w').write('window.RING_TENGWAR=' + json.dumps(d) + ';\n')
 print(len(d), file=sys.stderr)

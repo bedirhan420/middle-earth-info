@@ -415,9 +415,9 @@ function home() {
     <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
       <defs><radialGradient id="rg" cx="50%" cy="40%"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".55" stop-color="#e0b85e"/><stop offset="1" stop-color="#7c5714"/></radialGradient>
       <filter id="fire" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feFlood flood-color="#ff3b00" flood-opacity=".9"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-      <circle cx="200" cy="200" r="121" fill="none" stroke="url(#rg)" stroke-width="60"/>
-      <circle cx="200" cy="200" r="155" fill="none" stroke="#e0b85e" stroke-width=".8" opacity=".5"/>
-      <circle cx="200" cy="200" r="91" fill="none" stroke="#7c5714" stroke-width="1.5" opacity=".7"/>
+      <circle cx="200" cy="200" r="120" fill="none" stroke="url(#rg)" stroke-width="40"/>
+      <circle cx="200" cy="200" r="140" fill="none" stroke="#e0b85e" stroke-width=".8" opacity=".5"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="#7c5714" stroke-width="1.5" opacity=".7"/>
       <g class="spin"><path class="tw" d="${window.RING_TENGWAR || ""}"/></g>
     </svg>
   </div></section>
