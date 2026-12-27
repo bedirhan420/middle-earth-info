@@ -34,7 +34,7 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 - `data/tr/quotes.json`: 50 sözün Türkçesi (özgün sırayla).
 - `data/tr/text/<tür>.json`: madde metinlerinin Türkçesi, `lotr_page_id` anahtarıyla. Çevirisi olmayan maddede İngilizce asıl ve bir not gösterilir.
 
-Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler, 50 eserin, 20 ırkın, 82 savaşın, 405 karakterin ve 449 yerin tamamı çevrildi. Kültür metinlerinin 98/99 kadarı çevrildi; kalanlar aşama aşama çevriliyor.
+Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler ve bütün makale metinleri (50 eser, 20 ırk, 82 savaş, 405 karakter, 449 yer, 99 kültür) Türkçeye çevrildi.
 
 Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türkçedir.
 
