@@ -34,7 +34,7 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 - `data/tr/quotes.json`: 50 sözün Türkçesi (özgün sırayla).
 - `data/tr/text/<tür>.json`: madde metinlerinin Türkçesi, `lotr_page_id` anahtarıyla. Çevirisi olmayan maddede İngilizce asıl ve bir not gösterilir.
 
-Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler, 50 eserin tamamı ve 20 ırktan 11'i (Valar, Maiar, Yarı-Elfler, Büyücüler, Büyük Kartallar, Büyük Örümcekler, Ölümsüzler, Devler, Huornlar, Kurtadamlar, Yarı-orklar) çevrildi. Kalan 9 ırk ile karakter, savaş, yer ve kültür metinleri aşama aşama çevriliyor.
+Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler, 50 eserin tamamı ve 20 ırktan 16'sı çevrildi (Elfler, Cüceler, İnsanlar ve Hobbitler hariç). Kalan 4 ırk ile karakter, savaş, yer ve kültür metinleri aşama aşama çevriliyor.
 
 Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türkçedir.
 
