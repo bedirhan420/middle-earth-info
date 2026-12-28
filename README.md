@@ -1,6 +1,6 @@
 # Middle-earth Info — Orta Dünya Ansiklopedisi
 
-Tolkien evreni için etkileşimli bir ansiklopedi: karakterler, ırklar, savaşlar, yerler, kültürler, eserler ve sözler. Bunlara ek olarak Valar, Maiar, Elf, İnsan ve Cüce hanedanlarını gösteren bir soy ağacı, Arda, Beleriand ve Orta Dünya haritalarıyla bir zaman çizgisi ve hükümdar listeleri var.
+Tolkien evreni için etkileşimli bir ansiklopedi: karakterler, ırklar, savaşlar, yerler, kültürler, eserler ve sözler. Bunlara ek olarak Valar, Maiar, Elf, İnsan ve Cüce hanedanlarını gösteren bir soy ağacı, Arda, Beleriand ve Orta Dünya haritalarıyla bir zaman çizgisi, hükümdar listeleri ve kitaplarda geçen yemeklerin tariflerini içeren bir Orta Dünya mutfağı bölümü var.
 
 ## Çalıştırma
 
@@ -23,6 +23,7 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 - `data/*.json`: [mudroljub/TolkienApi](https://github.com/mudroljub/TolkienApi) verisi
 - `arda.js`, `arda.css`: soy ağacı, harita, zaman çizgisi ve hükümdar listeleri
 - `arda-links.js`: soy ağacındaki kişileri ansiklopedi maddeleriyle eşler (`merge.py` üretir)
+- `data/recipes.json`: Orta Dünya mutfağı tarifleri (Türkçe ve İngilizce)
 - `vendor-dagre.min.js`: ağaç yerleşimi için [dagre](https://github.com/dagrejs/dagre) (MIT)
 
 ## Dil desteği (TR / EN)
@@ -37,6 +38,12 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 Çeviri durumu: arayüz, bilgi kutuları, adlar, sözler ve bütün makale metinleri (50 eser, 20 ırk, 82 savaş, 405 karakter, 449 yer, 99 kültür) Türkçeye çevrildi.
 
 Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türkçedir.
+
+## Orta Dünya mutfağı
+
+`#/mutfak` adresindeki bölümde kitaplarda geçen yedi yemeğin tarifi var: lembas, Sam'in tavşan yahnisi, Bilbo'nun kimyonlu keki, Beorn'un ballı çörekleri, hobbit mantar tavası, ahududulu elmalı turta ve kram. Her tarifte kitaptaki sahnenin kısa bir özeti, işaretlenebilir malzeme listesi, adım adım yapılışı ve ilgili ansiklopedi maddeleri yer alır.
+
+Lembas tarifi **Orta Dünya-Legendarium Türkiye** kanalının [Lembas Tarifi](https://www.youtube.com/watch?v=GKs_GK_yW-0) videosundan alınmıştır; tarif sayfasındaki adımlar videodaki ilgili saniyeye bağlanır. Diğer tarifler kitaplardaki sahnelerden yola çıkılarak bu site için hazırlanmış uyarlamalardır.
 
 ## Kaynak ve lisans
 

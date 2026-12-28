@@ -66,7 +66,17 @@ const EN = {
   "Arşiv açılıyor…": "Opening the archive…", "Dil": "Language",
   "Valar, Maiar, Elf, İnsan ve Cüce hanedanları: evlilikler, çocuklar, doğum ve ölüm tarihleri. Bir kişiye dokunun; ataları ve torunları vurgulanır.": "Houses of the Valar, Maiar, Elves, Men and Dwarves: marriages, children, births and deaths. Tap a person to highlight their ancestors and descendants.",
   "Ön Zamanlar'dan Dördüncü Çağ'a 205 olay. Zaman çizgisini sürükleyin; Arda, Beleriand ve Orta Dünya haritaları onunla birlikte değişir.": "205 events from before time to the Fourth Age. Drag the timeline; the maps of Arda, Beleriand and Middle-earth follow it.",
-  "Númenor, Arnor, Gondor, Kâhyalar, Rohan ve Durin soyu; kaynaklar arasındaki çelişkiler.": "Númenor, Arnor, Gondor, the Stewards, Rohan and Durin's line; conflicts between the sources."
+  "Númenor, Arnor, Gondor, Kâhyalar, Rohan ve Durin soyu; kaynaklar arasındaki çelişkiler.": "Númenor, Arnor, Gondor, the Stewards, Rohan and Durin's line; conflicts between the sources.",
+  "Mutfak": "Kitchen", "Orta Dünya mutfağı": "Middle-earth kitchen", "Tarif": "Recipe",
+  "Lembastan Sam'in yahnisine, kitaplarda geçen yemeklerin tarifleri.": "Recipes for the dishes in the books, from lembas to Sam's stew.",
+  "Kitaplarda geçen yemekler, bugünün mutfağında yapılabilecek tariflerle. Bir tarife dokunun; malzemeleri işaretleyerek ilerleyin.": "Dishes from the books, as recipes you can make in a modern kitchen. Open a recipe and tick off the ingredients as you go.",
+  "{n} tarif": "{n} recipes", "Malzemeler": "Ingredients", "Yapılışı": "Method", "İpuçları": "Tips", "Kitapta": "In the books",
+  "Süre": "Time", "Miktar": "Makes", "Tarifin kaynağı": "Recipe source", "İlgili maddeler": "Related entries",
+  "Malzemeyi işaretlemek için dokunun.": "Tap an ingredient to tick it off.", "Videoda bu adım": "This step in the video",
+  "Bu tarif {c} kanalındaki “{t}” videosundan alınmıştır.": "This recipe is taken from the video “{t}” on the {c} channel.",
+  "Videoyu YouTube'da izleyin": "Watch the video on YouTube",
+  "Bu tarif kitaptaki sahneden yola çıkılarak bu site için hazırlanmış bir uyarlamadır; Tolkien kitaplarında yemeklerin tarifini vermez.": "This recipe is an adaptation written for this site from the scene in the book; Tolkien does not give recipes in his books.",
+  "Tarif bulunamadı.": "Recipe not found.", "Tüm tarifler": "All recipes"
 };
 const T = (s, v) => {
   let r = LANG === "en" && EN[s] !== undefined ? EN[s] : s;
@@ -136,7 +146,12 @@ const ICONS = {
   tree: '<circle cx="24" cy="9" r="5"/><circle cx="12" cy="38" r="5"/><circle cx="36" cy="38" r="5"/><circle cx="24" cy="38" r="5"/><path d="M24 14v10M12 33v-5h24v5M24 24v9"/>',
   compass: '<circle cx="24" cy="24" r="18"/><path d="M30 18l-4 10-10 4 4-10z"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5"/>',
   crown: '<path d="M8 36l-2-20 10 8 8-14 8 14 10-8-2 20z"/><path d="M8 41h32"/>',
-  quote: '<path d="M10 30c0-9 4-15 11-17M27 30c0-9 4-15 11-17"/><circle cx="14" cy="32" r="5"/><circle cx="31" cy="32" r="5"/>'
+  quote: '<path d="M10 30c0-9 4-15 11-17M27 30c0-9 4-15 11-17"/><circle cx="14" cy="32" r="5"/><circle cx="31" cy="32" r="5"/>',
+  bowl: '<path d="M6 24h36c0 9-7 16-18 16S6 33 6 24z"/><path d="M17 40h14M18 18c-2-3 2-5 0-8M24 18c-2-3 2-5 0-8M30 18c-2-3 2-5 0-8"/>',
+  bread: '<rect x="8" y="12" width="32" height="26" rx="4"/><path d="M16 19l16 12M32 19L16 31"/>',
+  cake: '<path d="M8 40h32V24H8z"/><path d="M8 30c4 3 8-3 12 0s8 3 12 0 6-2 8 0"/><path d="M24 24v-7M24 13c-2-2 0-5 0-5s2 3 0 5z"/>',
+  mushroom: '<path d="M6 24C6 14 14 8 24 8s18 6 18 16z"/><path d="M18 24v12a6 6 0 0 0 12 0V24"/><circle cx="16" cy="16" r="2"/><circle cx="29" cy="14" r="2"/>',
+  pie: '<ellipse cx="24" cy="26" rx="18" ry="9"/><path d="M6 26v4c0 5 8 9 18 9s18-4 18-9v-4"/><path d="M14 24l20 0M17 20l14 8M31 20l-14 8"/>'
 };
 const icon = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
@@ -282,6 +297,7 @@ async function load() {
   const f = await get("data/tr/fields.json", { fields: {}, map: {} });
   out.tr = { fields: f.fields, map: f.map, quotes: await get("data/tr/quotes.json", []), text: {}, names: await get("data/tr/names.json", {}) };
   await Promise.all(TRTEXT.map(async k => { out.tr.text[k] = await get(`data/tr/text/${k}.json`, {}); }));
+  out.recipes = await get("data/recipes.json", []);
   return out;
 }
 function index() {
@@ -302,6 +318,7 @@ function index() {
       }
     });
   });
+  (D.recipes || []).forEach(r => { r._t = "mutfak"; });
   // Sözleri karakterlere bağla
   D.quotes.forEach(q => { q._who = lookup(q.character, ["characters"]); });
   // Metin içi otomatik bağlantılar
@@ -320,7 +337,8 @@ function index() {
 function nav(active) {
   $("#nav").innerHTML = ORDER.map(t => `<a href="#/${t}" class="${t === active ? "on" : ""}">${T(TYPES[t].tr)}</a>`).join("")
     + '<span class="sep" aria-hidden="true"></span>'
-    + Object.entries(ARDAV).map(([k, v]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${T(v.tr)}</a>`).join("");
+    + Object.entries(ARDAV).map(([k, v]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${T(v.tr)}</a>`).join("")
+    + `<a href="#/mutfak" class="${active === "mutfak" ? "on" : ""}">${T("Mutfak")}</a>`;
 }
 function chrome() {
   document.documentElement.lang = LANG;
@@ -363,6 +381,12 @@ function searchAll(q, limit = 12) {
     if (n === k) s = 100; else if (n.startsWith(k)) s = 80; else if (n.includes(" " + k)) s = 60; else if (n.includes(k)) s = 45; else if (o.includes(k)) s = 30;
     if (s) res.push({ it, s: s + (t === "characters" ? 3 : 0) + Math.min(5, (it.text || "").length / 4000) });
   }));
+  (D.recipes || []).forEach(r => {
+    const n = norm(rv(r.name)), o = norm(r.name.tr + " " + r.name.en + " " + rv(r.sub));
+    let s = 0;
+    if (n === k) s = 100; else if (n.startsWith(k)) s = 80; else if (n.includes(k) || o.includes(k)) s = 40;
+    if (s) res.push({ it: r, s });
+  });
   return res.sort((a, b) => b.s - a.s).slice(0, limit).map(r => r.it);
 }
 let gsel = -1;
@@ -371,7 +395,9 @@ function gResults() {
   if (norm(q).length < 2) { box.hidden = true; return; }
   const r = searchAll(q);
   gsel = -1;
-  box.innerHTML = r.length ? r.map(it => `<a href="${href(it)}">${dot(it)}<span>${esc(dname(it))}</span><small>${T(TYPES[it._t].one)}${it.race ? " · " + esc(raceName(it.race)) : ""}</small></a>`).join("")
+  box.innerHTML = r.length ? r.map(it => it._t === "mutfak"
+    ? `<a href="#/mutfak/${it.id}"><span class="dot" style="background:#d9a05b">${icon(it.icon)}</span><span>${esc(rv(it.name))}</span><small>${T("Tarif")}</small></a>`
+    : `<a href="${href(it)}">${dot(it)}<span>${esc(dname(it))}</span><small>${T(TYPES[it._t].one)}${it.race ? " · " + esc(raceName(it.race)) : ""}</small></a>`).join("")
     + `<a href="#/ara/${encodeURIComponent(q)}"><span>${T("Tüm sonuçlar ve metin içinde ara →")}</span></a>`
     : `<div class="empty">${T("Sonuç yok.")} <a href="#/ara/${encodeURIComponent(q)}">${T("Metinlerde ara")}</a></div>`;
   box.hidden = false;
@@ -424,6 +450,7 @@ function home() {
   <div class="wrap">
     <section class="sec"><div class="qday" id="qday"></div></section>
     <section class="sec"><h2>${T("Soy ağacı, harita ve hükümdarlar")}</h2><div class="cats">${Object.entries(ARDAV).map(([k, v]) => `<a class="cat tool" href="#/${k}">${icon(v.icon)}<div><h3>${T(v.h)}</h3><p>${T(v.d)}</p></div></a>`).join("")}</div></section>
+    ${(D.recipes || []).length ? `<section class="sec"><h2><a class="h2link" href="#/mutfak">${T("Orta Dünya mutfağı")}</a></h2><div class="rgrid">${D.recipes.slice(0, 4).map(rcard).join("")}</div></section>` : ""}
     <section class="sec"><h2>${T("Ansiklopedi bölümleri")}</h2><div class="cats">${ORDER.map(t => `<a class="cat" href="#/${t}">${icon(TYPES[t].icon)}<div><h3>${T(TYPES[t].tr)}</h3><p><span class="n">${fmtN(D[t].length)}</span> · ${T(TYPES[t].desc)}</p></div></a>`).join("")}</div></section>
     <section class="sec"><h2>${T("Öne çıkan karakterler")}</h2><div class="feat">${feat.map(cardHTML).join("")}</div></section>
     <section class="sec"><h2>${T("Rastgele bir madde")}</h2><div class="feat" id="rnd"></div><button class="more" id="rndb">${T("Başka göster")}</button></section>
@@ -459,6 +486,7 @@ function life(it) {
   return `${b || "?"} – ${d || "?"}`.slice(0, 60);
 }
 function cardHTML(it) {
+  if (it._t === "mutfak") return rcard(it);
   const l = it._t === "characters" ? life(it) : "";
   return `<a class="card" href="${href(it)}">${dot(it)}<div><h3>${esc(dname(it))}</h3><p>${esc(sub(it))}${l ? `<br>${esc(l)}` : ""}</p>${it._t !== "characters" ? `<p class="sn">${esc(snippet(txt(it), 140))}</p>` : ""}</div></a>`;
 }
@@ -655,6 +683,59 @@ function detail(t, id) {
   document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.s)?.scrollIntoView({ behavior: "smooth" }); });
 }
 
+// ---------- Orta Dünya mutfağı ----------
+const rv = o => (o && typeof o === "object" ? (o[LANG] ?? o.tr) : o) || "";
+const mmss = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+function rcard(r) {
+  return `<a class="rcard" href="#/mutfak/${r.id}"><span class="ri">${icon(r.icon)}</span><div><h3>${esc(rv(r.name))}</h3><p>${esc(rv(r.sub))}</p><p class="rmeta">${esc(rv(r.people))} · ${esc(rv(r.time))}</p></div></a>`;
+}
+function kitchen() {
+  nav("mutfak");
+  const R = D.recipes || [];
+  $("#app").innerHTML = `
+  <section class="phead"><div class="wrap"><div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / ${T("Mutfak")}</div><h1>${T("Orta Dünya mutfağı")}</h1><p>${T("Kitaplarda geçen yemekler, bugünün mutfağında yapılabilecek tariflerle. Bir tarife dokunun; malzemeleri işaretleyerek ilerleyin.")}</p></div></section>
+  <div class="wrap" style="padding-top:22px"><p class="count">${T("{n} tarif", { n: R.length })}</p><div class="rgrid">${R.map(rcard).join("")}</div></div>`;
+}
+const DONE = {};
+function recipe(id) {
+  nav("mutfak");
+  const R = D.recipes || [], r = R.find(x => x.id === id);
+  if (!r) { $("#app").innerHTML = `<div class="wrap"><p class="loading">${T("Tarif bulunamadı.")} <a href="#/mutfak">${T("Tüm tarifler")}</a></p></div>`; return; }
+  const done = DONE[id] || (DONE[id] = new Set());
+  const i = R.indexOf(r), prev = R[i - 1], next = R[i + 1];
+  const src = r.source;
+  const vlink = s => src && s != null ? ` <a class="vt" href="${esc(src.url)}&t=${s}" target="_blank" rel="noopener" title="${T("Videoda bu adım")}">▶ ${mmss(s)}</a>` : "";
+  const rel = (r.related || []).map(([t, rid]) => BY[t]?.[rid]).filter(Boolean);
+  $("#app").innerHTML = `
+  <section class="dhead"><div class="wrap">
+    <div class="crumbs"><a href="#/">${T("Ana sayfa")}</a> / <a href="#/mutfak">${T("Mutfak")}</a></div>
+    <div class="rhead"><span class="ri big">${icon(r.icon)}</span><div>
+      <h1>${esc(rv(r.name))}</h1><p class="aka">${esc(rv(r.sub))}</p>
+      <div class="tags"><span class="chip"><b>${T("Süre")}</b> ${esc(rv(r.time))}</span><span class="chip"><b>${T("Miktar")}</b> ${esc(rv(r.serves))}</span><span class="chip">${esc(rv(r.people))}</span></div>
+    </div></div>
+  </div></section>
+  <div class="wrap rgrid2">
+    <aside class="side">
+      <section class="box ingr"><h2>${T("Malzemeler")}</h2><p class="hint">${T("Malzemeyi işaretlemek için dokunun.")}</p>
+        <ul id="ingr">${r.ingredients.map((g, k) => `<li><label><input type="checkbox" data-k="${k}"${done.has(k) ? " checked" : ""}><span>${esc(rv(g))}</span></label></li>`).join("")}</ul>
+      </section>
+      ${rel.length ? `<section class="box"><h2>${T("İlgili maddeler")}</h2><div class="list">${rel.map(chipFor).join("")}</div></section>` : ""}
+    </aside>
+    <article>
+      <section class="rstory"><h2>${T("Kitapta")}</h2><p>${esc(rv(r.story))}</p></section>
+      <h2 class="rh">${T("Yapılışı")}</h2>
+      <ol class="steps">${r.steps.map(st => { const [h, t] = st[LANG] || st.tr; return `<li><h3>${esc(h)}${vlink(st.at)}</h3><p>${esc(t)}</p></li>`; }).join("")}</ol>
+      ${rv(r.notes).length ? `<h2 class="rh">${T("İpuçları")}</h2><ul class="rnotes">${rv(r.notes).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+      <section class="rsrc">
+        ${src ? `<h2>${T("Tarifin kaynağı")}</h2><p>${T("Bu tarif {c} kanalındaki “{t}” videosundan alınmıştır.", { c: `<b>${esc(src.channel)}</b>`, t: esc(rv(src.title)) })}</p><p><a href="${esc(src.url)}" target="_blank" rel="noopener">${T("Videoyu YouTube'da izleyin")}</a> · <span class="url">${esc(src.url)}</span></p>`
+          : `<p>${T("Bu tarif kitaptaki sahneden yola çıkılarak bu site için hazırlanmış bir uyarlamadır; Tolkien kitaplarında yemeklerin tarifini vermez.")}</p>`}
+      </section>
+      <div class="pn">${prev ? `<a href="#/mutfak/${prev.id}">← ${esc(rv(prev.name))}</a>` : "<span></span>"}${next ? `<a href="#/mutfak/${next.id}">${esc(rv(next.name))} →</a>` : ""}</div>
+    </article>
+  </div>`;
+  $("#ingr").onchange = e => { const k = +e.target.dataset.k; e.target.checked ? done.add(k) : done.delete(k); };
+}
+
 function searchPage(q) {
   nav("");
   const k = norm(q);
@@ -687,6 +768,7 @@ function route(keepScroll) {
   $("#arda").hidden = true; $("#app").hidden = false;
   if (!a) home();
   else if (a === "ara") searchPage(b);
+  else if (a === "mutfak") b ? recipe(b) : kitchen();
   else if (TYPES[a] && b) detail(a, b);
   else if (TYPES[a]) list(a);
   else home();

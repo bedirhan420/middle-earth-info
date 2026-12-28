@@ -1,6 +1,6 @@
 import json,os
 os.makedirs('dist',exist_ok=True)
-D={k:json.load(open(f'data/{k}.json')) for k in ['characters','races','battles','locations','cultures','artefacts','quotes']}
+D={k:json.load(open(f'data/{k}.json')) for k in ['characters','races','battles','locations','cultures','artefacts','quotes','recipes']}
 f=json.load(open('data/tr/fields.json'))
 TRT={}
 for k in ['characters','races','battles','locations','cultures','artefacts']:
