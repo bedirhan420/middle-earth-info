@@ -10,6 +10,9 @@ D['tr']={'fields':f['fields'],'map':f['map'],'quotes':json.load(open('data/tr/qu
 html=open('index.html').read()
 safe=lambda s:s.replace('</script','<\\/script')
 data=json.dumps(D,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('<!--','<\\!--')
+import base64
+for f,m in [('favicon.svg','image/svg+xml'),('favicon-32.png','image/png'),('apple-touch-icon.png','image/png')]:
+    html=html.replace(f'href="{f}"',f'href="data:{m};base64,'+base64.b64encode(open(f,'rb').read()).decode()+'"')
 html=html.replace('<link rel="stylesheet" href="style.css">',f'<style>\n{open("style.css").read()}\n</style>')
 html=html.replace('<link rel="stylesheet" href="arda.css">',f'<style>\n{open("arda.css").read()}\n</style>')
 for f in ['vendor-dagre.min.js','arda-links.js','arda.js','ring-tengwar.js']:

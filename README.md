@@ -20,6 +20,7 @@ Framework Preset: **Other**. Build Command ve Output Directory alanlarını boş
 ## Dosyalar
 
 - `index.html`, `style.css`, `app.js`: ansiklopedi
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: sekme ve ana ekran simgesi (altın yüzük)
 - `data/*.json`: [mudroljub/TolkienApi](https://github.com/mudroljub/TolkienApi) verisi
 - `arda.js`, `arda.css`: soy ağacı, harita, zaman çizgisi ve hükümdar listeleri
 - `arda-links.js`: soy ağacındaki kişileri ansiklopedi maddeleriyle eşler (`merge.py` üretir)
