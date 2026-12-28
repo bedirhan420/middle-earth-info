@@ -227,3 +227,8 @@ a.chip:hover{border-color:var(--gold)}
 .rsrc .url{color:var(--mut);overflow-wrap:anywhere}
 @media(max-width:860px){.rgrid2{grid-template-columns:1fr}.rgrid2 .side{position:static;max-height:none}}
 @media(max-width:520px){.rhead .ri.big{display:none}}
+.rvars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.rvars>div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rvars>div:first-child{border-color:var(--gold)}
+.rvars h3{font-family:"Alegreya Sans";font-weight:700;font-size:17px;color:var(--gold)}
+.rvars p{margin:4px 0 0;font-size:15.5px;line-height:1.5}

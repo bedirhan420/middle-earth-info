@@ -41,7 +41,7 @@ Soy ağacı, harita ve hükümdar listeleri bölümü şimdilik yalnızca Türk�
 
 ## Orta Dünya mutfağı
 
-`#/mutfak` adresindeki bölümde kitaplarda geçen yedi yemeğin tarifi var: lembas, Sam'in tavşan yahnisi, Bilbo'nun kimyonlu keki, Beorn'un ballı çörekleri, hobbit mantar tavası, ahududulu elmalı turta ve kram. Her tarifte kitaptaki sahnenin kısa bir özeti, işaretlenebilir malzeme listesi, adım adım yapılışı ve ilgili ansiklopedi maddeleri yer alır.
+`#/mutfak` adresindeki bölümde kitaplarda geçen yedi yemeğin tarifi var: lembas, Sam'in yahnisi, Bilbo'nun kimyonlu keki, Beorn'un ballı çörekleri, hobbit mantar tavası, ahududulu elmalı turta ve kram. Her tarifte kitaptaki sahnenin kısa bir özeti, işaretlenebilir malzeme listesi, adım adım yapılışı ve ilgili ansiklopedi maddeleri yer alır.
 
 Lembas tarifi **Orta Dünya-Legendarium Türkiye** kanalının [Lembas Tarifi](https://www.youtube.com/watch?v=GKs_GK_yW-0) videosundan alınmıştır; tarif sayfasındaki adımlar videodaki ilgili saniyeye bağlanır. Diğer tarifler kitaplardaki sahnelerden yola çıkılarak bu site için hazırlanmış uyarlamalardır.
 

@@ -76,7 +76,7 @@ const EN = {
   "Bu tarif {c} kanalındaki “{t}” videosundan alınmıştır.": "This recipe is taken from the video “{t}” on the {c} channel.",
   "Videoyu YouTube'da izleyin": "Watch the video on YouTube",
   "Bu tarif kitaptaki sahneden yola çıkılarak bu site için hazırlanmış bir uyarlamadır; Tolkien kitaplarında yemeklerin tarifini vermez.": "This recipe is an adaptation written for this site from the scene in the book; Tolkien does not give recipes in his books.",
-  "Tarif bulunamadı.": "Recipe not found.", "Tüm tarifler": "All recipes"
+  "Tarif bulunamadı.": "Recipe not found.", "Et seçenekleri": "Meat options", "Tüm tarifler": "All recipes"
 };
 const T = (s, v) => {
   let r = LANG === "en" && EN[s] !== undefined ? EN[s] : s;
@@ -699,6 +699,7 @@ function kitchen() {
 const DONE = {};
 function recipe(id) {
   nav("mutfak");
+  if (id === "tavsan-yahnisi") { location.replace("#/mutfak/sam-yahnisi"); return; }
   const R = D.recipes || [], r = R.find(x => x.id === id);
   if (!r) { $("#app").innerHTML = `<div class="wrap"><p class="loading">${T("Tarif bulunamadı.")} <a href="#/mutfak">${T("Tüm tarifler")}</a></p></div>`; return; }
   const done = DONE[id] || (DONE[id] = new Set());
@@ -723,6 +724,7 @@ function recipe(id) {
     </aside>
     <article>
       <section class="rstory"><h2>${T("Kitapta")}</h2><p>${esc(rv(r.story))}</p></section>
+      ${r.variants ? `<h2 class="rh">${T("Et seçenekleri")}</h2><div class="rvars">${r.variants.map(v => { const [h, t] = v[LANG] || v.tr; return `<div><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`; }).join("")}</div>` : ""}
       <h2 class="rh">${T("Yapılışı")}</h2>
       <ol class="steps">${r.steps.map(st => { const [h, t] = st[LANG] || st.tr; return `<li><h3>${esc(h)}${vlink(st.at)}</h3><p>${esc(t)}</p></li>`; }).join("")}</ol>
       ${rv(r.notes).length ? `<h2 class="rh">${T("İpuçları")}</h2><ul class="rnotes">${rv(r.notes).map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}

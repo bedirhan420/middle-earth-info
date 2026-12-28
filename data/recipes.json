@@ -1,270 +1,1155 @@
 [
-{
- "id": "lembas",
- "icon": "bread",
- "name": {"tr": "Lembas", "en": "Lembas"},
- "sub": {"tr": "Elflerin yol ekmeği", "en": "Elven waybread"},
- "people": {"tr": "Elfler · Lothlórien", "en": "Elves · Lothlórien"},
- "time": {"tr": "Yaklaşık 50 dakika", "en": "About 50 minutes"},
- "serves": {"tr": "12–16 kare", "en": "12–16 squares"},
- "story": {
-  "tr": "Yüzük Kardeşliği Lothlórien'den ayrılırken Galadhrim yolculara yaprağa sarılı ince yol ekmekleri verir. Elfler bunun bir parçasının uzun bir yol gününde bir yolcuyu ayakta tutmaya yettiğini söyler. Frodo ile Sam, Mordor'un çorak topraklarında neredeyse yalnızca bu ekmekle yaşar. Kitapta lembas mallorn yaprağına sarılır; bu tarifte sunum için incir yaprağı öneriliyor.",
-  "en": "As the Fellowship leaves Lothlórien, the Galadhrim give the travellers thin waybread wrapped in leaves. The Elves say a single piece is enough to keep a traveller going through a long day's march. In the barren lands of Mordor, Frodo and Sam live on little else. In the book lembas is wrapped in mallorn leaves; this recipe suggests a fig leaf for serving."
+ {
+  "id": "lembas",
+  "icon": "bread",
+  "name": {
+   "tr": "Lembas",
+   "en": "Lembas"
+  },
+  "sub": {
+   "tr": "Elflerin yol ekmeği",
+   "en": "Elven waybread"
+  },
+  "people": {
+   "tr": "Elfler · Lothlórien",
+   "en": "Elves · Lothlórien"
+  },
+  "time": {
+   "tr": "Yaklaşık 50 dakika",
+   "en": "About 50 minutes"
+  },
+  "serves": {
+   "tr": "12–16 kare",
+   "en": "12–16 squares"
+  },
+  "story": {
+   "tr": "Yüzük Kardeşliği Lothlórien'den ayrılırken Galadhrim yolculara yaprağa sarılı ince yol ekmekleri verir. Elfler bunun bir parçasının uzun bir yol gününde bir yolcuyu ayakta tutmaya yettiğini söyler. Frodo ile Sam, Mordor'un çorak topraklarında neredeyse yalnızca bu ekmekle yaşar. Kitapta lembas mallorn yaprağına sarılır; bu tarifte sunum için incir yaprağı öneriliyor.",
+   "en": "As the Fellowship leaves Lothlórien, the Galadhrim give the travellers thin waybread wrapped in leaves. The Elves say a single piece is enough to keep a traveller going through a long day's march. In the barren lands of Mordor, Frodo and Sam live on little else. In the book lembas is wrapped in mallorn leaves; this recipe suggests a fig leaf for serving."
+  },
+  "related": [
+   [
+    "locations",
+    "722"
+   ],
+   [
+    "cultures",
+    "7556"
+   ],
+   [
+    "characters",
+    "171"
+   ],
+   [
+    "characters",
+    "41"
+   ],
+   [
+    "characters",
+    "206"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "2,5 su bardağı un",
+    "en": "2½ cups (about 300 g) plain flour"
+   },
+   {
+    "tr": "1 çay kaşığı tarçın",
+    "en": "1 tsp ground cinnamon"
+   },
+   {
+    "tr": "1 paket kabartma tozu",
+    "en": "1 sachet baking powder (about 10 g, 2 tsp)"
+   },
+   {
+    "tr": "1 çay kaşığı tuz",
+    "en": "1 tsp salt"
+   },
+   {
+    "tr": "Yarım su bardağı esmer şeker (isteğe göre artırıp azaltabilirsiniz)",
+    "en": "½ cup (about 100 g) brown sugar, more or less to taste"
+   },
+   {
+    "tr": "1 paket vanilin",
+    "en": "1 sachet vanillin (or 1 tsp vanilla extract)"
+   },
+   {
+    "tr": "100 gram tereyağı (oda sıcaklığında yumuşamış)",
+    "en": "100 g butter, softened to room temperature"
+   },
+   {
+    "tr": "250 ml süt (1 su bardağı)",
+    "en": "250 ml (1 cup) milk"
+   },
+   {
+    "tr": "Sunum için (isteğe bağlı): incir yaprağı",
+    "en": "For serving (optional): fig leaves"
+   }
+  ],
+  "steps": [
+   {
+    "at": 211,
+    "tr": [
+     "Kuru malzemeleri eleyin",
+     "2,5 su bardağı unu ve 1 çay kaşığı tarçını eleyerek karıştırma kabına alın. Üzerine 1 paket kabartma tozunu ekleyin."
+    ],
+    "en": [
+     "Sift the dry ingredients",
+     "Sift the flour and cinnamon into a mixing bowl. Add the baking powder."
+    ]
+   },
+   {
+    "at": 277,
+    "tr": [
+     "Tereyağını yedirin",
+     "Oda sıcaklığında yumuşamış 100 gram tereyağını karışıma ekleyin. Hamur tamamen toparlanmadan, kumlu bir kıvam alacak şekilde parmak uçlarınızla yoğurun."
+    ],
+    "en": [
+     "Rub in the butter",
+     "Add the softened butter. Rub it in with your fingertips until the mixture looks sandy; it should not come together yet."
+    ]
+   },
+   {
+    "at": 337,
+    "tr": [
+     "Diğer kuru malzemeleri ekleyin",
+     "Kum kıvamına gelen karışıma tuzu, esmer şekeri ve vanilini ilave edip yavaşça karıştırın."
+    ],
+    "en": [
+     "Add the remaining dry ingredients",
+     "Stir the salt, brown sugar and vanillin gently into the sandy mixture."
+    ]
+   },
+   {
+    "at": 362,
+    "tr": [
+     "Sütü ekleyip yoğurun",
+     "250 ml sütü hamurun kıvamını kontrol ederek yavaş yavaş, parça parça ekleyin ve hamur toparlanana kadar yoğurun."
+    ],
+    "en": [
+     "Add the milk and knead",
+     "Pour in the milk a little at a time, checking the texture, and knead until the dough comes together."
+    ]
+   },
+   {
+    "at": 464,
+    "tr": [
+     "Dinlendirin",
+     "Hamurun üzerini kurumaması için yağlı kağıt ya da streç filmle kapatıp 10–15 dakika (vaktiniz varsa yarım saate kadar) dinlendirin. Bu sırada fırını 180 derece turbo ayarda ısıtmaya başlayın."
+    ],
+    "en": [
+     "Rest the dough",
+     "Cover the dough with baking paper or cling film so it does not dry out and rest it for 10–15 minutes (up to half an hour if you have time). Meanwhile preheat the oven to 180 °C fan."
+    ]
+   },
+   {
+    "at": 531,
+    "tr": [
+     "Açın ve şekillendirin",
+     "Dinlenen hamuru iki yağlı kağıt arasında yaklaşık 1 cm kalınlığında açın. Bıçak ya da kesici yardımıyla eşit kareler kesin. Üzerlerine, hamuru tamamen kesmeyecek derinlikte meşhur çarpı (X) işaretini çizin."
+    ],
+    "en": [
+     "Roll and shape",
+     "Roll the dough out between two sheets of baking paper to about 1 cm thick. Cut it into even squares with a knife or cutter. Score the famous cross (X) on top, without cutting all the way through."
+    ]
+   },
+   {
+    "at": 670,
+    "tr": [
+     "Pişirin",
+     "Kareleri yağlı kağıt serili tepsiye eşit aralıklarla dizin. Fırının orta rafında, üzerleri hafif pembeleşene ve tarçın kokusu yoğunlaşana kadar ortalama 20 dakika pişirin."
+    ],
+    "en": [
+     "Bake",
+     "Arrange the squares on a lined tray, evenly spaced. Bake on the middle shelf for about 20 minutes, until lightly golden and the kitchen smells strongly of cinnamon."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Soğuduktan sonra incir yaprağına sararak sunabilirsiniz; kitaptaki mallorn yaprağının yerini tutar."
+   ],
+   "en": [
+    "Once cool, wrap them in fig leaves to serve, standing in for the mallorn leaves of the book."
+   ]
+  },
+  "source": {
+   "channel": "Orta Dünya-Legendarium Türkiye",
+   "title": {
+    "tr": "Lembas Tarifi",
+    "en": "Lembas Recipe (in Turkish)"
+   },
+   "url": "https://www.youtube.com/watch?v=GKs_GK_yW-0"
+  }
  },
- "related": [["locations", "722"], ["cultures", "7556"], ["characters", "171"], ["characters", "41"], ["characters", "206"]],
- "ingredients": [
-  {"tr": "2,5 su bardağı un", "en": "2½ cups (about 300 g) plain flour"},
-  {"tr": "1 çay kaşığı tarçın", "en": "1 tsp ground cinnamon"},
-  {"tr": "1 paket kabartma tozu", "en": "1 sachet baking powder (about 10 g, 2 tsp)"},
-  {"tr": "1 çay kaşığı tuz", "en": "1 tsp salt"},
-  {"tr": "Yarım su bardağı esmer şeker (isteğe göre artırıp azaltabilirsiniz)", "en": "½ cup (about 100 g) brown sugar, more or less to taste"},
-  {"tr": "1 paket vanilin", "en": "1 sachet vanillin (or 1 tsp vanilla extract)"},
-  {"tr": "100 gram tereyağı (oda sıcaklığında yumuşamış)", "en": "100 g butter, softened to room temperature"},
-  {"tr": "250 ml süt (1 su bardağı)", "en": "250 ml (1 cup) milk"},
-  {"tr": "Sunum için (isteğe bağlı): incir yaprağı", "en": "For serving (optional): fig leaves"}
- ],
- "steps": [
-  {"at": 211, "tr": ["Kuru malzemeleri eleyin", "2,5 su bardağı unu ve 1 çay kaşığı tarçını eleyerek karıştırma kabına alın. Üzerine 1 paket kabartma tozunu ekleyin."], "en": ["Sift the dry ingredients", "Sift the flour and cinnamon into a mixing bowl. Add the baking powder."]},
-  {"at": 277, "tr": ["Tereyağını yedirin", "Oda sıcaklığında yumuşamış 100 gram tereyağını karışıma ekleyin. Hamur tamamen toparlanmadan, kumlu bir kıvam alacak şekilde parmak uçlarınızla yoğurun."], "en": ["Rub in the butter", "Add the softened butter. Rub it in with your fingertips until the mixture looks sandy; it should not come together yet."]},
-  {"at": 337, "tr": ["Diğer kuru malzemeleri ekleyin", "Kum kıvamına gelen karışıma tuzu, esmer şekeri ve vanilini ilave edip yavaşça karıştırın."], "en": ["Add the remaining dry ingredients", "Stir the salt, brown sugar and vanillin gently into the sandy mixture."]},
-  {"at": 362, "tr": ["Sütü ekleyip yoğurun", "250 ml sütü hamurun kıvamını kontrol ederek yavaş yavaş, parça parça ekleyin ve hamur toparlanana kadar yoğurun."], "en": ["Add the milk and knead", "Pour in the milk a little at a time, checking the texture, and knead until the dough comes together."]},
-  {"at": 464, "tr": ["Dinlendirin", "Hamurun üzerini kurumaması için yağlı kağıt ya da streç filmle kapatıp 10–15 dakika (vaktiniz varsa yarım saate kadar) dinlendirin. Bu sırada fırını 180 derece turbo ayarda ısıtmaya başlayın."], "en": ["Rest the dough", "Cover the dough with baking paper or cling film so it does not dry out and rest it for 10–15 minutes (up to half an hour if you have time). Meanwhile preheat the oven to 180 °C fan."]},
-  {"at": 531, "tr": ["Açın ve şekillendirin", "Dinlenen hamuru iki yağlı kağıt arasında yaklaşık 1 cm kalınlığında açın. Bıçak ya da kesici yardımıyla eşit kareler kesin. Üzerlerine, hamuru tamamen kesmeyecek derinlikte meşhur çarpı (X) işaretini çizin."], "en": ["Roll and shape", "Roll the dough out between two sheets of baking paper to about 1 cm thick. Cut it into even squares with a knife or cutter. Score the famous cross (X) on top, without cutting all the way through."]},
-  {"at": 670, "tr": ["Pişirin", "Kareleri yağlı kağıt serili tepsiye eşit aralıklarla dizin. Fırının orta rafında, üzerleri hafif pembeleşene ve tarçın kokusu yoğunlaşana kadar ortalama 20 dakika pişirin."], "en": ["Bake", "Arrange the squares on a lined tray, evenly spaced. Bake on the middle shelf for about 20 minutes, until lightly golden and the kitchen smells strongly of cinnamon."]}
- ],
- "notes": {
-  "tr": ["Soğuduktan sonra incir yaprağına sararak sunabilirsiniz; kitaptaki mallorn yaprağının yerini tutar."],
-  "en": ["Once cool, wrap them in fig leaves to serve, standing in for the mallorn leaves of the book."]
+ {
+  "id": "sam-yahnisi",
+  "icon": "bowl",
+  "name": {
+   "tr": "Sam'in Yahnisi",
+   "en": "Sam's Stew"
+  },
+  "sub": {
+   "tr": "Otlu yahni — kitaptaki asıl hali tavşanla",
+   "en": "Herb stew — rabbit in the original"
+  },
+  "people": {
+   "tr": "Hobbitler · Ithilien",
+   "en": "Hobbits · Ithilien"
+  },
+  "time": {
+   "tr": "1–2,5 saat (ete göre)",
+   "en": "1–2½ hours (depending on the meat)"
+  },
+  "serves": {
+   "tr": "4 kişilik",
+   "en": "Serves 4"
+  },
+  "story": {
+   "tr": "Ithilien'de Gollum iki tavşan yakalayıp getirir. Sam onları çiğ yemek yerine yanında taşıdığı tencerede, çevreden topladığı adaçayı, kekik ve defne yapraklarıyla pişirmeye karar verir. Gollum'un bu işe hiç aklı yatmaz. Sam ise içinden patatesi olsaydı keşke diye geçirir. Yahni tam pişmişken Faramir'in adamları çıkagelir. Kitaptaki yahni tavşan yahnisidir; aşağıda tavuk ve kırmızı etle yapılan seçenekler de var.",
+   "en": "In Ithilien, Gollum catches and brings back two rabbits. Rather than eat them raw, Sam decides to cook them in the pan he has carried all along, with sage, thyme and bay leaves gathered nearby. Gollum cannot see the point. Sam, for his part, wishes he had some potatoes. Just as the stew is ready, Faramir's men appear. In the book it is a rabbit stew; chicken and red-meat options are given below too."
+  },
+  "related": [
+   [
+    "characters",
+    "206"
+   ],
+   [
+    "characters",
+    "298"
+   ],
+   [
+    "locations",
+    "308"
+   ],
+   [
+    "characters",
+    "304"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "Et (aşağıdaki seçeneklerden biri): 1 tavşan (yaklaşık 1,2 kg, parçalanmış) — kitaptaki asıl hali; ya da 1 kg kemikli tavuk but; ya da 800 g kuşbaşı kuzu veya dana eti",
+    "en": "Meat (choose one of the options below): 1 rabbit (about 1.2 kg, jointed) — the original from the book; or 1 kg bone-in chicken thighs; or 800 g diced lamb or beef"
+   },
+   {
+    "tr": "2 yemek kaşığı un",
+    "en": "2 tbsp flour"
+   },
+   {
+    "tr": "2 yemek kaşığı tereyağı ve 2 yemek kaşığı zeytinyağı",
+    "en": "2 tbsp butter and 2 tbsp olive oil"
+   },
+   {
+    "tr": "2 orta boy kuru soğan, iri doğranmış",
+    "en": "2 medium onions, roughly chopped"
+   },
+   {
+    "tr": "2 diş sarımsak, ezilmiş",
+    "en": "2 garlic cloves, crushed"
+   },
+   {
+    "tr": "2 havuç, iri doğranmış",
+    "en": "2 carrots, cut into chunks"
+   },
+   {
+    "tr": "4 orta boy patates, iri küp doğranmış",
+    "en": "4 medium potatoes, cut into large cubes"
+   },
+   {
+    "tr": "750 ml sıcak tavuk ya da sebze suyu",
+    "en": "750 ml hot chicken or vegetable stock"
+   },
+   {
+    "tr": "2 defne yaprağı",
+    "en": "2 bay leaves"
+   },
+   {
+    "tr": "3–4 dal taze kekik (ya da 1 çay kaşığı kuru kekik)",
+    "en": "3–4 sprigs fresh thyme (or 1 tsp dried)"
+   },
+   {
+    "tr": "5–6 taze adaçayı yaprağı (ya da yarım çay kaşığı kuru)",
+    "en": "5–6 fresh sage leaves (or ½ tsp dried)"
+   },
+   {
+    "tr": "Tuz ve taze çekilmiş karabiber",
+    "en": "Salt and freshly ground black pepper"
+   },
+   {
+    "tr": "Yarım demet maydanoz, ince kıyılmış",
+    "en": "½ bunch parsley, finely chopped"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Eti hazırlayın",
+     "Seçtiğiniz eti kurulayın, tuz ve karabiberle ovun, sonra una bulayıp fazlasını silkeleyin."
+    ],
+    "en": [
+     "Prepare the meat",
+     "Pat your chosen meat dry, season with salt and pepper, then dust with flour and shake off the excess."
+    ]
+   },
+   {
+    "tr": [
+     "Kızartın",
+     "Geniş, kalın tabanlı bir tencerede tereyağı ile zeytinyağını ısıtın. Etleri parça parça, her yanı altın rengi olana kadar kızartıp bir tabağa alın."
+    ],
+    "en": [
+     "Brown",
+     "Heat the butter and oil in a wide heavy pot. Brown the meat in batches until golden all over, then set aside on a plate."
+    ]
+   },
+   {
+    "tr": [
+     "Soğanı kavurun",
+     "Aynı tencerede soğanı 5–6 dakika yumuşayana kadar kavurun. Sarımsağı ve havucu ekleyip 2 dakika daha çevirin."
+    ],
+    "en": [
+     "Soften the onions",
+     "In the same pot cook the onions for 5–6 minutes until soft. Add the garlic and carrots and cook for 2 minutes more."
+    ]
+   },
+   {
+    "tr": [
+     "Kısık ateşte pişirin",
+     "Etleri tencereye geri koyun. Sıcak suyu, defne yapraklarını, kekiği ve adaçayını ekleyin. Kaynayınca ateşi kısın, kapağı aralık bırakarak pişirin: tavşanda yaklaşık 1 saat, tavukta 30 dakika, kuzu ya da danada 1,5 saat."
+    ],
+    "en": [
+     "Simmer",
+     "Return the meat to the pot. Add the hot stock, bay, thyme and sage. Bring to the boil, then lower the heat and simmer with the lid ajar: about 1 hour for rabbit, 30 minutes for chicken, 1½ hours for lamb or beef."
+    ]
+   },
+   {
+    "tr": [
+     "Patatesleri ekleyin",
+     "Patatesleri ekleyin ve et yumuşayıp patatesler pişene kadar 30–40 dakika daha pişirin. Gerekirse biraz sıcak su ekleyin."
+    ],
+    "en": [
+     "Add the potatoes",
+     "Add the potatoes and cook for another 30–40 minutes, until the meat is tender and the potatoes are cooked. Add a splash of hot water if needed."
+    ]
+   },
+   {
+    "tr": [
+     "Servis edin",
+     "Defne yapraklarını ve kekik dallarını çıkarın, tuzunu kontrol edin. Üzerine maydanoz serpip sıcak servis edin."
+    ],
+    "en": [
+     "Serve",
+     "Remove the bay leaves and thyme stalks and check the seasoning. Scatter with parsley and serve hot."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Yanına kalın dilim ekmek iyi gider; Sam olsa patatesi asla eksik etmezdi."
+   ],
+   "en": [
+    "Serve with thick slices of bread; Sam would never leave out the potatoes."
+   ]
+  },
+  "variants": [
+   {
+    "tr": [
+     "Tavşan (orijinal)",
+     "Kitapta Sam'in pişirdiği budur. Etin yağı az olduğu için tereyağıyla kızartmak önemlidir. Kısık ateşte toplam 1,5–2 saat pişer."
+    ],
+    "en": [
+     "Rabbit (original)",
+     "This is what Sam cooks in the book. The meat is lean, so browning it in butter matters. It needs 1½–2 hours in total over a low heat."
+    ]
+   },
+   {
+    "tr": [
+     "Tavuk",
+     "Kemikli tavuk but ya da baget kullanın; derisi kızartınca lezzet verir. Patatesten önceki pişirmeyi 30 dakikaya indirin; toplam süre yaklaşık 1 saattir."
+    ],
+    "en": [
+     "Chicken",
+     "Use bone-in thighs or drumsticks; browned skin adds flavour. Cut the first simmer before the potatoes to 30 minutes; about 1 hour in total."
+    ]
+   },
+   {
+    "tr": [
+     "Kuzu ya da dana eti",
+     "Kuşbaşı kuzu ya da dana (but veya kol) kullanın. Patatesleri eklemeden önce 1,5 saat pişirin, gerekirse sıcak su ekleyin; toplam süre 2–2,5 saattir. İsterseniz tavuk ve kırmızı eti yarı yarıya da kullanabilirsiniz; kırmızı eti önce koyup tavuğu son 45 dakikada ekleyin."
+    ],
+    "en": [
+     "Lamb or beef",
+     "Use diced lamb or beef (leg or shoulder). Simmer for 1½ hours before adding the potatoes, topping up with hot water if needed; 2–2½ hours in total. You can also use half chicken and half red meat: start the red meat first and add the chicken for the last 45 minutes."
+    ]
+   }
+  ]
  },
- "source": {
-  "channel": "Orta Dünya-Legendarium Türkiye",
-  "title": {"tr": "Lembas Tarifi", "en": "Lembas Recipe (in Turkish)"},
-  "url": "https://www.youtube.com/watch?v=GKs_GK_yW-0"
+ {
+  "id": "kimyonlu-kek",
+  "icon": "cake",
+  "name": {
+   "tr": "Bilbo'nun Kimyonlu Keki",
+   "en": "Bilbo's Seed-cake"
+  },
+  "sub": {
+   "tr": "Karaman kimyonlu çay keki",
+   "en": "Caraway seed cake"
+  },
+  "people": {
+   "tr": "Hobbitler · Çıkın Çıkmazı",
+   "en": "Hobbits · Bag End"
+  },
+  "time": {
+   "tr": "Yaklaşık 1 saat 15 dakika",
+   "en": "About 1 hour 15 minutes"
+  },
+  "serves": {
+   "tr": "1 baton kek (8–10 dilim)",
+   "en": "1 loaf cake (8–10 slices)"
+  },
+  "story": {
+   "tr": "Beklenmedik Misafirler gecesinde Çıkın Çıkmazı'nın kapısı durmadan çalar. İçeri giren cücelerden Balin, çayının yanında kimyonlu kek ister. Neyse ki Bilbo o öğleden sonra iki tane pişirmiştir; akşam yemeğinden sonra keyifle yemeyi düşündüğü keklerdir bunlar. Hobbitlerin sevdiği türden bir çay keki: sade, tereyağlı ve kokulu.",
+   "en": "On the night of the Unexpected Party, the bell at Bag End keeps ringing. Balin, one of the dwarves who come in, asks for seed-cake with his tea. Luckily Bilbo baked two that very afternoon, meaning to enjoy them after supper. It is the kind of tea cake hobbits love: plain, buttery and fragrant."
+  },
+  "related": [
+   [
+    "characters",
+    "64"
+   ],
+   [
+    "characters",
+    "756"
+   ],
+   [
+    "characters",
+    "787"
+   ],
+   [
+    "locations",
+    "2594"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "175 g tereyağı (oda sıcaklığında)",
+    "en": "175 g butter, softened"
+   },
+   {
+    "tr": "175 g toz şeker",
+    "en": "175 g caster sugar"
+   },
+   {
+    "tr": "3 yumurta (oda sıcaklığında)",
+    "en": "3 eggs, at room temperature"
+   },
+   {
+    "tr": "225 g un",
+    "en": "225 g plain flour"
+   },
+   {
+    "tr": "1,5 çay kaşığı kabartma tozu",
+    "en": "1½ tsp baking powder"
+   },
+   {
+    "tr": "Bir tutam tuz",
+    "en": "A pinch of salt"
+   },
+   {
+    "tr": "2 çay kaşığı Karaman kimyonu (frenk kimyonu)",
+    "en": "2 tsp caraway seeds"
+   },
+   {
+    "tr": "1 limonun rendelenmiş kabuğu (isteğe bağlı)",
+    "en": "Finely grated zest of 1 lemon (optional)"
+   },
+   {
+    "tr": "3 yemek kaşığı süt",
+    "en": "3 tbsp milk"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Hazırlık",
+     "Fırını 170 °C'ye ısıtın. Baton kek kalıbını yağlayıp yağlı kağıt serin."
+    ],
+    "en": [
+     "Prepare",
+     "Heat the oven to 170 °C (150 °C fan). Grease a loaf tin and line it with baking paper."
+    ]
+   },
+   {
+    "tr": [
+     "Tereyağı ve şekeri çırpın",
+     "Tereyağı ile şekeri açık renkli ve kabarık olana kadar 3–4 dakika çırpın."
+    ],
+    "en": [
+     "Cream butter and sugar",
+     "Beat the butter and sugar for 3–4 minutes until pale and fluffy."
+    ]
+   },
+   {
+    "tr": [
+     "Yumurtaları ekleyin",
+     "Yumurtaları birer birer ekleyin; her birinden sonra iyice çırpın. Kesilir gibi olursa bir kaşık un ekleyin."
+    ],
+    "en": [
+     "Add the eggs",
+     "Beat in the eggs one at a time. If the mixture starts to curdle, add a spoonful of the flour."
+    ]
+   },
+   {
+    "tr": [
+     "Kuru malzemeleri katın",
+     "Unu, kabartma tozunu ve tuzu eleyerek ekleyin. Karaman kimyonu, limon kabuğu ve sütle birlikte spatulayla, fazla karıştırmadan katlayın."
+    ],
+    "en": [
+     "Fold in the dry ingredients",
+     "Sift in the flour, baking powder and salt. Fold in with the caraway, lemon zest and milk using a spatula, without overmixing."
+    ]
+   },
+   {
+    "tr": [
+     "Pişirin",
+     "Harcı kalıba döküp üstünü düzeltin. 50–60 dakika, ortasına batırdığınız kürdan temiz çıkana kadar pişirin."
+    ],
+    "en": [
+     "Bake",
+     "Spoon into the tin and level the top. Bake for 50–60 minutes, until a skewer pushed into the middle comes out clean."
+    ]
+   },
+   {
+    "tr": [
+     "Soğutun",
+     "Kalıpta 10 dakika bekletin, sonra tel ızgara üzerinde tamamen soğutun."
+    ],
+    "en": [
+     "Cool",
+     "Leave in the tin for 10 minutes, then cool completely on a wire rack."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Karaman kimyonu, yemeklerde kullanılan kimyondan farklıdır; aktarlarda ya da baharatçılarda bulunur.",
+    "Kek ertesi gün daha da lezzetli olur; sıkıca sarılı olarak üç gün saklanır."
+   ],
+   "en": [
+    "Caraway is not the same as cumin; look for it in spice shops.",
+    "The cake tastes even better the next day and keeps for three days well wrapped."
+   ]
+  }
+ },
+ {
+  "id": "balli-corek",
+  "icon": "cake",
+  "name": {
+   "tr": "Beorn'un Ballı Çörekleri",
+   "en": "Beorn's Honey-cakes"
+  },
+  "sub": {
+   "tr": "Yolluk ballı çörek",
+   "en": "Honey cakes for the road"
+  },
+  "people": {
+   "tr": "Beorningler · Yabanbölge",
+   "en": "Beornings · Wilderland"
+  },
+  "time": {
+   "tr": "Yaklaşık 45 dakika",
+   "en": "About 45 minutes"
+  },
+  "serves": {
+   "tr": "16–18 çörek",
+   "en": "16–18 cakes"
+  },
+  "story": {
+   "tr": "Thorin ve bölüğü Puslu Dağlar'dan kaçtıktan sonra postdeğiştiren Beorn'un evine sığınır. Beorn misafirlerini bal, krema ve ekmekle doyurur. Kuyutorman'a girmeden önce de onlara yolluk verir: uzun süre bozulmayan, iki kez pişirilmiş kekler ve kavanoz kavanoz bal. Beorningler arıcılıkları ve ballı kekleriyle ünlüdür.",
+   "en": "After escaping the Misty Mountains, Thorin and Company shelter at the house of Beorn the skin-changer. Beorn feeds his guests on honey, cream and bread. Before they enter Mirkwood he gives them provisions for the road: twice-baked cakes that keep for a long time, and jars of honey. The Beornings are famous for their bees and their honey cakes."
+  },
+  "related": [
+   [
+    "characters",
+    "27"
+   ],
+   [
+    "cultures",
+    "4485"
+   ],
+   [
+    "locations",
+    "2735"
+   ],
+   [
+    "locations",
+    "241"
+   ],
+   [
+    "characters",
+    "787"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "150 g bal (çiçek balı ya da kestane balı)",
+    "en": "150 g honey"
+   },
+   {
+    "tr": "100 g tereyağı",
+    "en": "100 g butter"
+   },
+   {
+    "tr": "50 g esmer şeker",
+    "en": "50 g brown sugar"
+   },
+   {
+    "tr": "1 yumurta",
+    "en": "1 egg"
+   },
+   {
+    "tr": "300 g un",
+    "en": "300 g plain flour"
+   },
+   {
+    "tr": "1 çay kaşığı kabartma tozu",
+    "en": "1 tsp baking powder"
+   },
+   {
+    "tr": "Yarım çay kaşığı karbonat",
+    "en": "½ tsp bicarbonate of soda"
+   },
+   {
+    "tr": "1 çay kaşığı tarçın, yarım çay kaşığı zencefil",
+    "en": "1 tsp cinnamon, ½ tsp ground ginger"
+   },
+   {
+    "tr": "Bir tutam tuz",
+    "en": "A pinch of salt"
+   },
+   {
+    "tr": "Üzeri için 2 yemek kaşığı bal ve bir avuç yulaf ezmesi",
+    "en": "To finish: 2 tbsp honey and a handful of rolled oats"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Balı eritin",
+     "Bal, tereyağı ve esmer şekeri küçük bir tencerede kısık ateşte, şeker eriyene kadar karıştırarak ısıtın. Ilımaya bırakın."
+    ],
+    "en": [
+     "Melt the honey",
+     "Warm the honey, butter and sugar in a small pan over low heat, stirring until the sugar dissolves. Leave to cool until lukewarm."
+    ]
+   },
+   {
+    "tr": [
+     "Hamuru hazırlayın",
+     "Ilık karışıma yumurtayı çırparak ekleyin. Un, kabartma tozu, karbonat, baharatlar ve tuzu ekleyip yumuşak bir hamur elde edene kadar karıştırın."
+    ],
+    "en": [
+     "Make the dough",
+     "Whisk the egg into the lukewarm mixture. Add the flour, baking powder, bicarbonate, spices and salt and mix to a soft dough."
+    ]
+   },
+   {
+    "tr": [
+     "Dinlendirin",
+     "Hamuru streç filme sarıp buzdolabında 15 dakika dinlendirin. Fırını 180 °C'ye ısıtın."
+    ],
+    "en": [
+     "Chill",
+     "Wrap the dough and chill for 15 minutes. Heat the oven to 180 °C (160 °C fan)."
+    ]
+   },
+   {
+    "tr": [
+     "Şekil verin",
+     "Ceviz büyüklüğünde parçalar alıp yuvarlayın, avuç içinizde hafifçe bastırın ve yağlı kağıt serili tepsiye aralıklı dizin. Üzerlerine yulaf serpin."
+    ],
+    "en": [
+     "Shape",
+     "Roll walnut-sized pieces into balls, flatten them slightly in your palm and space them out on a lined tray. Sprinkle with oats."
+    ]
+   },
+   {
+    "tr": [
+     "Pişirin",
+     "12–14 dakika, kenarları kızarana kadar pişirin. Fırından çıkar çıkmaz üzerlerine ılık bal sürün."
+    ],
+    "en": [
+     "Bake",
+     "Bake for 12–14 minutes, until the edges are golden. Brush with warm honey as soon as they come out."
+    ]
+   },
+   {
+    "tr": [
+     "Yolluk için ikinci pişirme (isteğe bağlı)",
+     "Beorn'un yolluğu gibi uzun dayansın isterseniz soğuyan çörekleri 120 °C fırında 20 dakika daha kurutun."
+    ],
+    "en": [
+     "Second bake for the road (optional)",
+     "For cakes that keep like Beorn's provisions, dry the cooled cakes in a 120 °C oven for another 20 minutes."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Kaymak ya da krema ile servis edin; Beorn'un sofrasındaki gibi.",
+    "Hava almayan bir kutuda bir hafta saklanır."
+   ],
+   "en": [
+    "Serve with clotted cream, as at Beorn's table.",
+    "They keep for a week in an airtight tin."
+   ]
+  }
+ },
+ {
+  "id": "mantar-tavasi",
+  "icon": "mushroom",
+  "name": {
+   "tr": "Hobbit Mantar Tavası",
+   "en": "Hobbit Mushroom Pan"
+  },
+  "sub": {
+   "tr": "Tereyağlı mantar ve füme et",
+   "en": "Buttery mushrooms with smoked meat"
+  },
+  "people": {
+   "tr": "Hobbitler · Shire",
+   "en": "Hobbits · The Shire"
+  },
+  "time": {
+   "tr": "Yaklaşık 25 dakika",
+   "en": "About 25 minutes"
+  },
+  "serves": {
+   "tr": "2–3 kişilik",
+   "en": "Serves 2–3"
+  },
+  "story": {
+   "tr": "Hobbitler mantara bayılır; Frodo da çocukken Çiftçi Maggot'un tarlasından mantar aşırdığı için başı derde girmiştir. Yıllar sonra Shire'dan kaçarken yolu yine Maggot'un çiftliğine düşer. Bu kez çiftçi ona dostça davranır, karısı da veda ederken Frodo'ya bir sepet mantar verir. Bu tava, hobbitlerin sofrasına yakışan basit bir mantar yemeğidir.",
+   "en": "Hobbits adore mushrooms, and as a boy Frodo got into trouble for stealing them from Farmer Maggot's fields. Years later, fleeing the Shire, he finds himself at Maggot's farm again. This time the farmer is friendly, and his wife sends Frodo off with a basket of mushrooms. This pan is a simple mushroom dish fit for a hobbit table."
+  },
+  "related": [
+   [
+    "characters",
+    "41"
+   ],
+   [
+    "locations",
+    "145"
+   ],
+   [
+    "locations",
+    "653"
+   ],
+   [
+    "races",
+    "61"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "500 g mantar (kültür ve kestane mantarı karışık), dilimlenmiş",
+    "en": "500 g mushrooms (button and chestnut), sliced"
+   },
+   {
+    "tr": "150 g dana füme ya da hindi füme, şerit doğranmış (isteğe bağlı)",
+    "en": "150 g smoked bacon or smoked turkey, cut into strips (optional)"
+   },
+   {
+    "tr": "40 g tereyağı",
+    "en": "40 g butter"
+   },
+   {
+    "tr": "1 yemek kaşığı zeytinyağı",
+    "en": "1 tbsp olive oil"
+   },
+   {
+    "tr": "4–5 arpacık soğan ya da 1 küçük kuru soğan, ince doğranmış",
+    "en": "4–5 shallots or 1 small onion, finely chopped"
+   },
+   {
+    "tr": "2 diş sarımsak, ince kıyılmış",
+    "en": "2 garlic cloves, finely chopped"
+   },
+   {
+    "tr": "Birkaç dal taze kekik",
+    "en": "A few sprigs of fresh thyme"
+   },
+   {
+    "tr": "Tuz ve karabiber",
+    "en": "Salt and black pepper"
+   },
+   {
+    "tr": "Bir avuç kıyılmış maydanoz",
+    "en": "A handful of chopped parsley"
+   },
+   {
+    "tr": "Servis için kızarmış köy ekmeği",
+    "en": "Toasted country bread, to serve"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Füme eti kızartın",
+     "Kullanıyorsanız füme eti geniş bir tavada zeytinyağıyla çıtır olana kadar kızartıp bir tabağa alın."
+    ],
+    "en": [
+     "Crisp the smoked meat",
+     "If using, fry the smoked meat in the olive oil in a large pan until crisp, then set aside."
+    ]
+   },
+   {
+    "tr": [
+     "Mantarı yüksek ateşte soteleyin",
+     "Tavaya tereyağını ekleyin. Mantarları tek kat olacak şekilde, gerekirse iki seferde koyun. İlk 3–4 dakika karıştırmadan, suyunu salıp altın rengi olana kadar pişirin."
+    ],
+    "en": [
+     "Sear the mushrooms",
+     "Add the butter to the pan. Add the mushrooms in a single layer, in two batches if needed. Leave them undisturbed for 3–4 minutes until their juices cook off and they turn golden."
+    ]
+   },
+   {
+    "tr": [
+     "Soğan ve sarımsağı ekleyin",
+     "Arpacık soğanı, sarımsağı ve kekiği ekleyip 2–3 dakika daha çevirin."
+    ],
+    "en": [
+     "Add onion and garlic",
+     "Add the shallots, garlic and thyme and cook for 2–3 minutes more."
+    ]
+   },
+   {
+    "tr": [
+     "Birleştirin",
+     "Füme eti tavaya geri koyun, tuz ve karabiberle tatlandırın. Ocaktan alıp maydanozu karıştırın."
+    ],
+    "en": [
+     "Bring together",
+     "Return the smoked meat to the pan and season with salt and pepper. Take off the heat and stir in the parsley."
+    ]
+   },
+   {
+    "tr": [
+     "Servis edin",
+     "Kızarmış ekmeklerin üzerine bolca yığarak sıcak servis edin."
+    ],
+    "en": [
+     "Serve",
+     "Pile generously onto toasted bread and serve hot."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Mantarı tavaya fazla doldurursanız haşlanır; kızarması için yer bırakın.",
+    "Etsiz yapmak isterseniz sonunda bir kaşık krema ekleyebilirsiniz."
+   ],
+   "en": [
+    "Crowding the pan steams the mushrooms; leave them room to brown.",
+    "For a meat-free version, stir in a spoonful of cream at the end."
+   ]
+  }
+ },
+ {
+  "id": "elmali-turta",
+  "icon": "pie",
+  "name": {
+   "tr": "Ahududulu Elmalı Turta",
+   "en": "Apple Tart with Raspberry Jam"
+  },
+  "sub": {
+   "tr": "Çıkın Çıkmazı'nın kilerinden",
+   "en": "From the Bag End pantry"
+  },
+  "people": {
+   "tr": "Hobbitler · Hobbitköy",
+   "en": "Hobbits · Hobbiton"
+  },
+  "time": {
+   "tr": "Yaklaşık 1 saat 30 dakika",
+   "en": "About 1 hour 30 minutes"
+  },
+  "serves": {
+   "tr": "8 dilim",
+   "en": "8 slices"
+  },
+  "story": {
+   "tr": "Beklenmedik Misafirler gecesi cüceler Bilbo'nun kilerini adeta boşaltır. İsteklerin arasında ahududu reçeli ile elmalı turta da vardır; ardından kıymalı börekler, peynir, soğuk tavuk ve turşu sıralanır. Bu turta, o iki isteği tek tabakta buluşturan bir uyarlamadır.",
+   "en": "On the night of the Unexpected Party, the dwarves all but empty Bilbo's pantry. Among their demands are raspberry jam and apple tart, followed by mince pies, cheese, cold chicken and pickles. This tart is an adaptation that brings those two requests together on one plate."
+  },
+  "related": [
+   [
+    "characters",
+    "64"
+   ],
+   [
+    "characters",
+    "787"
+   ],
+   [
+    "locations",
+    "2594"
+   ],
+   [
+    "races",
+    "61"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "Hamur için: 250 g un",
+    "en": "Pastry: 250 g plain flour"
+   },
+   {
+    "tr": "125 g soğuk tereyağı, küp doğranmış",
+    "en": "125 g cold butter, diced"
+   },
+   {
+    "tr": "2 yemek kaşığı toz şeker ve bir tutam tuz",
+    "en": "2 tbsp caster sugar and a pinch of salt"
+   },
+   {
+    "tr": "1 yumurta ve gerekirse 1–2 yemek kaşığı soğuk su",
+    "en": "1 egg, plus 1–2 tbsp cold water if needed"
+   },
+   {
+    "tr": "İç harç için: 4 orta boy ekşi elma (granny smith ya da amasya)",
+    "en": "Filling: 4 medium tart apples (such as Granny Smith)"
+   },
+   {
+    "tr": "3 yemek kaşığı toz şeker ve 1 çay kaşığı tarçın",
+    "en": "3 tbsp sugar and 1 tsp cinnamon"
+   },
+   {
+    "tr": "Yarım limonun suyu",
+    "en": "Juice of ½ lemon"
+   },
+   {
+    "tr": "1 yemek kaşığı tereyağı",
+    "en": "1 tbsp butter"
+   },
+   {
+    "tr": "4 yemek kaşığı ahududu reçeli",
+    "en": "4 tbsp raspberry jam"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Hamuru yoğurun",
+     "Un, şeker ve tuzu karıştırın. Soğuk tereyağını parmak uçlarınızla ufalayarak kumlu bir doku elde edin. Yumurtayı ekleyip hamuru toparlayın; gerekirse birkaç damla soğuk su ekleyin. Fazla yoğurmayın."
+    ],
+    "en": [
+     "Make the pastry",
+     "Mix the flour, sugar and salt. Rub in the cold butter with your fingertips until sandy. Add the egg and bring the dough together, adding a few drops of cold water if needed. Do not overwork it."
+    ]
+   },
+   {
+    "tr": [
+     "Dinlendirin",
+     "Hamuru disk şekline getirip streç filme sarın ve buzdolabında 30 dakika dinlendirin."
+    ],
+    "en": [
+     "Chill",
+     "Shape into a disc, wrap and chill for 30 minutes."
+    ]
+   },
+   {
+    "tr": [
+     "Elmaları hazırlayın",
+     "Elmaların kabuğunu soyup ince dilimleyin. Limon suyu, şeker ve tarçınla harmanlayın."
+    ],
+    "en": [
+     "Prepare the apples",
+     "Peel and thinly slice the apples. Toss with the lemon juice, sugar and cinnamon."
+    ]
+   },
+   {
+    "tr": [
+     "Kalıba yerleştirin",
+     "Fırını 180 °C'ye ısıtın. Hamuru açıp 24 cm'lik turta kalıbına yerleştirin, tabanını çatalla delin. Reçeli tabana ince bir kat olarak sürün."
+    ],
+    "en": [
+     "Line the tin",
+     "Heat the oven to 180 °C (160 °C fan). Roll out the pastry and line a 24 cm tart tin; prick the base with a fork. Spread the jam thinly over the base."
+    ]
+   },
+   {
+    "tr": [
+     "Elmaları dizin",
+     "Elma dilimlerini reçelin üzerine gül gibi, iç içe halkalar halinde dizin. Üzerine tereyağını küçük parçalar halinde serpiştirin."
+    ],
+    "en": [
+     "Arrange the apples",
+     "Arrange the apple slices over the jam in overlapping rings. Dot with the butter."
+    ]
+   },
+   {
+    "tr": [
+     "Pişirin",
+     "40–45 dakika, hamur altın rengini alıp elmalar yumuşayana kadar pişirin. Ilık servis edin."
+    ],
+    "en": [
+     "Bake",
+     "Bake for 40–45 minutes, until the pastry is golden and the apples are tender. Serve warm."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Pişince elmaların üzerine bir kaşık reçeli ısıtıp sürerseniz turta parlak görünür.",
+    "Yanında kaymak ya da vanilyalı dondurma çok yakışır."
+   ],
+   "en": [
+    "Brush the baked apples with a spoonful of warmed jam for a glossy finish.",
+    "Lovely with clotted cream or vanilla ice cream."
+   ]
+  }
+ },
+ {
+  "id": "kram",
+  "icon": "bread",
+  "name": {
+   "tr": "Kram",
+   "en": "Cram"
+  },
+  "sub": {
+   "tr": "Dale İnsanlarının yol bisküvisi",
+   "en": "The waybread of the Men of Dale"
+  },
+  "people": {
+   "tr": "Dale İnsanları",
+   "en": "Men of Dale"
+  },
+  "time": {
+   "tr": "Yaklaşık 1 saat",
+   "en": "About 1 hour"
+  },
+  "serves": {
+   "tr": "12–15 parça",
+   "en": "12–15 pieces"
+  },
+  "story": {
+   "tr": "Lothlórien'de elflerin verdiği lembası ilk gören Gimli, onu Dale İnsanlarının uzun yolculuklar için pişirdiği kram'a benzetir. Kram uzun süre bozulmayan, kuru ve sert bir yol bisküvisidir; tadından çok dayanıklılığıyla bilinir. Legolas ise lembasın kramla kıyaslanamayacak kadar iyi olduğunu söyleyerek ona gülümser.",
+   "en": "When Gimli first sees the lembas given by the Elves of Lothlórien, he likens it to cram, which the Men of Dale bake for long journeys. Cram is a dry, hard waybread that keeps for a long time, known more for lasting than for flavour. Legolas smiles and says lembas is far better than any cram."
+  },
+  "related": [
+   [
+    "cultures",
+    "3202"
+   ],
+   [
+    "locations",
+    "324"
+   ],
+   [
+    "locations",
+    "722"
+   ],
+   [
+    "cultures",
+    "7556"
+   ]
+  ],
+  "ingredients": [
+   {
+    "tr": "150 g beyaz un",
+    "en": "150 g plain flour"
+   },
+   {
+    "tr": "150 g tam buğday unu",
+    "en": "150 g wholemeal flour"
+   },
+   {
+    "tr": "50 g yulaf ezmesi",
+    "en": "50 g rolled oats"
+   },
+   {
+    "tr": "1 çay kaşığı tuz",
+    "en": "1 tsp salt"
+   },
+   {
+    "tr": "1 çay kaşığı kabartma tozu",
+    "en": "1 tsp baking powder"
+   },
+   {
+    "tr": "60 g eritilmiş tereyağı",
+    "en": "60 g butter, melted"
+   },
+   {
+    "tr": "1 yemek kaşığı bal",
+    "en": "1 tbsp honey"
+   },
+   {
+    "tr": "Yaklaşık 150 ml su",
+    "en": "About 150 ml water"
+   }
+  ],
+  "steps": [
+   {
+    "tr": [
+     "Kuru malzemeleri karıştırın",
+     "Fırını 180 °C'ye ısıtın. Unları, yulafı, tuzu ve kabartma tozunu geniş bir kapta karıştırın."
+    ],
+    "en": [
+     "Mix the dry ingredients",
+     "Heat the oven to 180 °C (160 °C fan). Combine the flours, oats, salt and baking powder in a large bowl."
+    ]
+   },
+   {
+    "tr": [
+     "Hamuru toparlayın",
+     "Eritilmiş tereyağını ve balı ekleyin. Suyu azar azar ekleyerek sert, yapışmayan bir hamur elde edin."
+    ],
+    "en": [
+     "Bring the dough together",
+     "Add the melted butter and honey. Add the water a little at a time to make a firm dough that does not stick."
+    ]
+   },
+   {
+    "tr": [
+     "Açın ve kesin",
+     "Hamuru 1 cm kalınlığında açıp dikdörtgen parçalar kesin. Her birini çatalla birkaç yerinden delin."
+    ],
+    "en": [
+     "Roll and cut",
+     "Roll the dough to 1 cm thick and cut into rectangles. Prick each one several times with a fork."
+    ]
+   },
+   {
+    "tr": [
+     "Pişirin",
+     "Yağlı kağıt serili tepside 20–25 dakika, hafifçe kızarana kadar pişirin."
+    ],
+    "en": [
+     "Bake",
+     "Bake on a lined tray for 20–25 minutes, until lightly browned."
+    ]
+   },
+   {
+    "tr": [
+     "Kurutun",
+     "Fırını 120 °C'ye indirin ve parçaları 30 dakika daha kurutun. Fırının kapağını aralayıp içinde soğumaya bırakın."
+    ],
+    "en": [
+     "Dry out",
+     "Lower the oven to 120 °C and dry the pieces for another 30 minutes. Leave to cool in the oven with the door ajar."
+    ]
+   }
+  ],
+  "notes": {
+   "tr": [
+    "Kram, peksimet gibi tamamen kuru olmalıdır; bu sayede hava almayan bir kutuda haftalarca saklanır.",
+    "Yolda çay ya da çorbaya batırarak yemek en iyisidir."
+   ],
+   "en": [
+    "Like a rusk, cram should be completely dry; that is what lets it keep for weeks in an airtight tin.",
+    "On the road it is best dunked in tea or soup."
+   ]
+  }
  }
-},
-{
- "id": "tavsan-yahnisi",
- "icon": "bowl",
- "name": {"tr": "Sam'in Tavşan Yahnisi", "en": "Sam's Stewed Rabbit"},
- "sub": {"tr": "Otlu tavşan yahnisi", "en": "Rabbit stewed with herbs"},
- "people": {"tr": "Hobbitler · Ithilien", "en": "Hobbits · Ithilien"},
- "time": {"tr": "Yaklaşık 2 saat", "en": "About 2 hours"},
- "serves": {"tr": "4 kişilik", "en": "Serves 4"},
- "story": {
-  "tr": "Ithilien'de Gollum iki tavşan yakalayıp getirir. Sam onları çiğ yemek yerine yanında taşıdığı tencerede, çevreden topladığı adaçayı, kekik ve defne yapraklarıyla pişirmeye karar verir. Gollum'un bu işe hiç aklı yatmaz. Sam ise içinden patatesi olsaydı keşke diye geçirir. Yahni tam pişmişken Faramir'in adamları çıkagelir.",
-  "en": "In Ithilien, Gollum catches and brings back two rabbits. Rather than eat them raw, Sam decides to cook them in the pan he has carried all along, with sage, thyme and bay leaves gathered nearby. Gollum cannot see the point. Sam, for his part, wishes he had some potatoes. Just as the stew is ready, Faramir's men appear."
- },
- "related": [["characters", "206"], ["characters", "298"], ["locations", "308"], ["characters", "304"]],
- "ingredients": [
-  {"tr": "1 adet tavşan (yaklaşık 1,2 kg), parçalanmış — yerine 1 kg kemikli tavuk but kullanabilirsiniz", "en": "1 rabbit (about 1.2 kg), jointed — or 1 kg bone-in chicken thighs"},
-  {"tr": "2 yemek kaşığı un", "en": "2 tbsp flour"},
-  {"tr": "2 yemek kaşığı tereyağı ve 2 yemek kaşığı zeytinyağı", "en": "2 tbsp butter and 2 tbsp olive oil"},
-  {"tr": "2 orta boy kuru soğan, iri doğranmış", "en": "2 medium onions, roughly chopped"},
-  {"tr": "2 diş sarımsak, ezilmiş", "en": "2 garlic cloves, crushed"},
-  {"tr": "2 havuç, iri doğranmış", "en": "2 carrots, cut into chunks"},
-  {"tr": "4 orta boy patates, iri küp doğranmış", "en": "4 medium potatoes, cut into large cubes"},
-  {"tr": "750 ml sıcak tavuk ya da sebze suyu", "en": "750 ml hot chicken or vegetable stock"},
-  {"tr": "2 defne yaprağı", "en": "2 bay leaves"},
-  {"tr": "3–4 dal taze kekik (ya da 1 çay kaşığı kuru kekik)", "en": "3–4 sprigs fresh thyme (or 1 tsp dried)"},
-  {"tr": "5–6 taze adaçayı yaprağı (ya da yarım çay kaşığı kuru)", "en": "5–6 fresh sage leaves (or ½ tsp dried)"},
-  {"tr": "Tuz ve taze çekilmiş karabiber", "en": "Salt and freshly ground black pepper"},
-  {"tr": "Yarım demet maydanoz, ince kıyılmış", "en": "½ bunch parsley, finely chopped"}
- ],
- "steps": [
-  {"tr": ["Eti hazırlayın", "Tavşan parçalarını kurulayın, tuz ve karabiberle ovun, sonra una bulayıp fazlasını silkeleyin."], "en": ["Prepare the meat", "Pat the rabbit pieces dry, season with salt and pepper, then dust with flour and shake off the excess."]},
-  {"tr": ["Kızartın", "Geniş, kalın tabanlı bir tencerede tereyağı ile zeytinyağını ısıtın. Etleri parça parça, her yanı altın rengi olana kadar kızartıp bir tabağa alın."], "en": ["Brown", "Heat the butter and oil in a wide heavy pot. Brown the meat in batches until golden all over, then set aside on a plate."]},
-  {"tr": ["Soğanı kavurun", "Aynı tencerede soğanı 5–6 dakika yumuşayana kadar kavurun. Sarımsağı ve havucu ekleyip 2 dakika daha çevirin."], "en": ["Soften the onions", "In the same pot cook the onions for 5–6 minutes until soft. Add the garlic and carrots and cook for 2 minutes more."]},
-  {"tr": ["Kısık ateşte pişirin", "Etleri tencereye geri koyun. Sıcak suyu, defne yapraklarını, kekiği ve adaçayını ekleyin. Kaynayınca ateşi kısın, kapağı aralık bırakarak yaklaşık 1 saat pişirin."], "en": ["Simmer", "Return the meat to the pot. Add the hot stock, bay, thyme and sage. Bring to the boil, then lower the heat and simmer with the lid ajar for about 1 hour."]},
-  {"tr": ["Patatesleri ekleyin", "Patatesleri ekleyin ve et kemikten kolayca ayrılana, patatesler yumuşayana kadar 30–40 dakika daha pişirin. Gerekirse biraz sıcak su ekleyin."], "en": ["Add the potatoes", "Add the potatoes and cook for another 30–40 minutes, until the meat comes easily off the bone and the potatoes are tender. Add a splash of hot water if needed."]},
-  {"tr": ["Servis edin", "Defne yapraklarını ve kekik dallarını çıkarın, tuzunu kontrol edin. Üzerine maydanoz serpip sıcak servis edin."], "en": ["Serve", "Remove the bay leaves and thyme stalks and check the seasoning. Scatter with parsley and serve hot."]}
- ],
- "notes": {
-  "tr": ["Tavuk kullanırsanız ilk pişirme süresini 30 dakikaya indirin.", "Yanına kalın dilim ekmek iyi gider; Sam olsa patatesi asla eksik etmezdi."],
-  "en": ["If using chicken, cut the first simmer to 30 minutes.", "Serve with thick slices of bread; Sam would never leave out the potatoes."]
- }
-},
-{
- "id": "kimyonlu-kek",
- "icon": "cake",
- "name": {"tr": "Bilbo'nun Kimyonlu Keki", "en": "Bilbo's Seed-cake"},
- "sub": {"tr": "Karaman kimyonlu çay keki", "en": "Caraway seed cake"},
- "people": {"tr": "Hobbitler · Çıkın Çıkmazı", "en": "Hobbits · Bag End"},
- "time": {"tr": "Yaklaşık 1 saat 15 dakika", "en": "About 1 hour 15 minutes"},
- "serves": {"tr": "1 baton kek (8–10 dilim)", "en": "1 loaf cake (8–10 slices)"},
- "story": {
-  "tr": "Beklenmedik Misafirler gecesinde Çıkın Çıkmazı'nın kapısı durmadan çalar. İçeri giren cücelerden Balin, çayının yanında kimyonlu kek ister. Neyse ki Bilbo o öğleden sonra iki tane pişirmiştir; akşam yemeğinden sonra keyifle yemeyi düşündüğü keklerdir bunlar. Hobbitlerin sevdiği türden bir çay keki: sade, tereyağlı ve kokulu.",
-  "en": "On the night of the Unexpected Party, the bell at Bag End keeps ringing. Balin, one of the dwarves who come in, asks for seed-cake with his tea. Luckily Bilbo baked two that very afternoon, meaning to enjoy them after supper. It is the kind of tea cake hobbits love: plain, buttery and fragrant."
- },
- "related": [["characters", "64"], ["characters", "756"], ["characters", "787"], ["locations", "2594"]],
- "ingredients": [
-  {"tr": "175 g tereyağı (oda sıcaklığında)", "en": "175 g butter, softened"},
-  {"tr": "175 g toz şeker", "en": "175 g caster sugar"},
-  {"tr": "3 yumurta (oda sıcaklığında)", "en": "3 eggs, at room temperature"},
-  {"tr": "225 g un", "en": "225 g plain flour"},
-  {"tr": "1,5 çay kaşığı kabartma tozu", "en": "1½ tsp baking powder"},
-  {"tr": "Bir tutam tuz", "en": "A pinch of salt"},
-  {"tr": "2 çay kaşığı Karaman kimyonu (frenk kimyonu)", "en": "2 tsp caraway seeds"},
-  {"tr": "1 limonun rendelenmiş kabuğu (isteğe bağlı)", "en": "Finely grated zest of 1 lemon (optional)"},
-  {"tr": "3 yemek kaşığı süt", "en": "3 tbsp milk"}
- ],
- "steps": [
-  {"tr": ["Hazırlık", "Fırını 170 °C'ye ısıtın. Baton kek kalıbını yağlayıp yağlı kağıt serin."], "en": ["Prepare", "Heat the oven to 170 °C (150 °C fan). Grease a loaf tin and line it with baking paper."]},
-  {"tr": ["Tereyağı ve şekeri çırpın", "Tereyağı ile şekeri açık renkli ve kabarık olana kadar 3–4 dakika çırpın."], "en": ["Cream butter and sugar", "Beat the butter and sugar for 3–4 minutes until pale and fluffy."]},
-  {"tr": ["Yumurtaları ekleyin", "Yumurtaları birer birer ekleyin; her birinden sonra iyice çırpın. Kesilir gibi olursa bir kaşık un ekleyin."], "en": ["Add the eggs", "Beat in the eggs one at a time. If the mixture starts to curdle, add a spoonful of the flour."]},
-  {"tr": ["Kuru malzemeleri katın", "Unu, kabartma tozunu ve tuzu eleyerek ekleyin. Karaman kimyonu, limon kabuğu ve sütle birlikte spatulayla, fazla karıştırmadan katlayın."], "en": ["Fold in the dry ingredients", "Sift in the flour, baking powder and salt. Fold in with the caraway, lemon zest and milk using a spatula, without overmixing."]},
-  {"tr": ["Pişirin", "Harcı kalıba döküp üstünü düzeltin. 50–60 dakika, ortasına batırdığınız kürdan temiz çıkana kadar pişirin."], "en": ["Bake", "Spoon into the tin and level the top. Bake for 50–60 minutes, until a skewer pushed into the middle comes out clean."]},
-  {"tr": ["Soğutun", "Kalıpta 10 dakika bekletin, sonra tel ızgara üzerinde tamamen soğutun."], "en": ["Cool", "Leave in the tin for 10 minutes, then cool completely on a wire rack."]}
- ],
- "notes": {
-  "tr": ["Karaman kimyonu, yemeklerde kullanılan kimyondan farklıdır; aktarlarda ya da baharatçılarda bulunur.", "Kek ertesi gün daha da lezzetli olur; sıkıca sarılı olarak üç gün saklanır."],
-  "en": ["Caraway is not the same as cumin; look for it in spice shops.", "The cake tastes even better the next day and keeps for three days well wrapped."]
- }
-},
-{
- "id": "balli-corek",
- "icon": "cake",
- "name": {"tr": "Beorn'un Ballı Çörekleri", "en": "Beorn's Honey-cakes"},
- "sub": {"tr": "Yolluk ballı çörek", "en": "Honey cakes for the road"},
- "people": {"tr": "Beorningler · Yabanbölge", "en": "Beornings · Wilderland"},
- "time": {"tr": "Yaklaşık 45 dakika", "en": "About 45 minutes"},
- "serves": {"tr": "16–18 çörek", "en": "16–18 cakes"},
- "story": {
-  "tr": "Thorin ve bölüğü Puslu Dağlar'dan kaçtıktan sonra postdeğiştiren Beorn'un evine sığınır. Beorn misafirlerini bal, krema ve ekmekle doyurur. Kuyutorman'a girmeden önce de onlara yolluk verir: uzun süre bozulmayan, iki kez pişirilmiş kekler ve kavanoz kavanoz bal. Beorningler arıcılıkları ve ballı kekleriyle ünlüdür.",
-  "en": "After escaping the Misty Mountains, Thorin and Company shelter at the house of Beorn the skin-changer. Beorn feeds his guests on honey, cream and bread. Before they enter Mirkwood he gives them provisions for the road: twice-baked cakes that keep for a long time, and jars of honey. The Beornings are famous for their bees and their honey cakes."
- },
- "related": [["characters", "27"], ["cultures", "4485"], ["locations", "2735"], ["locations", "241"], ["characters", "787"]],
- "ingredients": [
-  {"tr": "150 g bal (çiçek balı ya da kestane balı)", "en": "150 g honey"},
-  {"tr": "100 g tereyağı", "en": "100 g butter"},
-  {"tr": "50 g esmer şeker", "en": "50 g brown sugar"},
-  {"tr": "1 yumurta", "en": "1 egg"},
-  {"tr": "300 g un", "en": "300 g plain flour"},
-  {"tr": "1 çay kaşığı kabartma tozu", "en": "1 tsp baking powder"},
-  {"tr": "Yarım çay kaşığı karbonat", "en": "½ tsp bicarbonate of soda"},
-  {"tr": "1 çay kaşığı tarçın, yarım çay kaşığı zencefil", "en": "1 tsp cinnamon, ½ tsp ground ginger"},
-  {"tr": "Bir tutam tuz", "en": "A pinch of salt"},
-  {"tr": "Üzeri için 2 yemek kaşığı bal ve bir avuç yulaf ezmesi", "en": "To finish: 2 tbsp honey and a handful of rolled oats"}
- ],
- "steps": [
-  {"tr": ["Balı eritin", "Bal, tereyağı ve esmer şekeri küçük bir tencerede kısık ateşte, şeker eriyene kadar karıştırarak ısıtın. Ilımaya bırakın."], "en": ["Melt the honey", "Warm the honey, butter and sugar in a small pan over low heat, stirring until the sugar dissolves. Leave to cool until lukewarm."]},
-  {"tr": ["Hamuru hazırlayın", "Ilık karışıma yumurtayı çırparak ekleyin. Un, kabartma tozu, karbonat, baharatlar ve tuzu ekleyip yumuşak bir hamur elde edene kadar karıştırın."], "en": ["Make the dough", "Whisk the egg into the lukewarm mixture. Add the flour, baking powder, bicarbonate, spices and salt and mix to a soft dough."]},
-  {"tr": ["Dinlendirin", "Hamuru streç filme sarıp buzdolabında 15 dakika dinlendirin. Fırını 180 °C'ye ısıtın."], "en": ["Chill", "Wrap the dough and chill for 15 minutes. Heat the oven to 180 °C (160 °C fan)."]},
-  {"tr": ["Şekil verin", "Ceviz büyüklüğünde parçalar alıp yuvarlayın, avuç içinizde hafifçe bastırın ve yağlı kağıt serili tepsiye aralıklı dizin. Üzerlerine yulaf serpin."], "en": ["Shape", "Roll walnut-sized pieces into balls, flatten them slightly in your palm and space them out on a lined tray. Sprinkle with oats."]},
-  {"tr": ["Pişirin", "12–14 dakika, kenarları kızarana kadar pişirin. Fırından çıkar çıkmaz üzerlerine ılık bal sürün."], "en": ["Bake", "Bake for 12–14 minutes, until the edges are golden. Brush with warm honey as soon as they come out."]},
-  {"tr": ["Yolluk için ikinci pişirme (isteğe bağlı)", "Beorn'un yolluğu gibi uzun dayansın isterseniz soğuyan çörekleri 120 °C fırında 20 dakika daha kurutun."], "en": ["Second bake for the road (optional)", "For cakes that keep like Beorn's provisions, dry the cooled cakes in a 120 °C oven for another 20 minutes."]}
- ],
- "notes": {
-  "tr": ["Kaymak ya da krema ile servis edin; Beorn'un sofrasındaki gibi.", "Hava almayan bir kutuda bir hafta saklanır."],
-  "en": ["Serve with clotted cream, as at Beorn's table.", "They keep for a week in an airtight tin."]
- }
-},
-{
- "id": "mantar-tavasi",
- "icon": "mushroom",
- "name": {"tr": "Hobbit Mantar Tavası", "en": "Hobbit Mushroom Pan"},
- "sub": {"tr": "Tereyağlı mantar ve füme et", "en": "Buttery mushrooms with smoked meat"},
- "people": {"tr": "Hobbitler · Shire", "en": "Hobbits · The Shire"},
- "time": {"tr": "Yaklaşık 25 dakika", "en": "About 25 minutes"},
- "serves": {"tr": "2–3 kişilik", "en": "Serves 2–3"},
- "story": {
-  "tr": "Hobbitler mantara bayılır; Frodo da çocukken Çiftçi Maggot'un tarlasından mantar aşırdığı için başı derde girmiştir. Yıllar sonra Shire'dan kaçarken yolu yine Maggot'un çiftliğine düşer. Bu kez çiftçi ona dostça davranır, karısı da veda ederken Frodo'ya bir sepet mantar verir. Bu tava, hobbitlerin sofrasına yakışan basit bir mantar yemeğidir.",
-  "en": "Hobbits adore mushrooms, and as a boy Frodo got into trouble for stealing them from Farmer Maggot's fields. Years later, fleeing the Shire, he finds himself at Maggot's farm again. This time the farmer is friendly, and his wife sends Frodo off with a basket of mushrooms. This pan is a simple mushroom dish fit for a hobbit table."
- },
- "related": [["characters", "41"], ["locations", "145"], ["locations", "653"], ["races", "61"]],
- "ingredients": [
-  {"tr": "500 g mantar (kültür ve kestane mantarı karışık), dilimlenmiş", "en": "500 g mushrooms (button and chestnut), sliced"},
-  {"tr": "150 g dana füme ya da hindi füme, şerit doğranmış (isteğe bağlı)", "en": "150 g smoked bacon or smoked turkey, cut into strips (optional)"},
-  {"tr": "40 g tereyağı", "en": "40 g butter"},
-  {"tr": "1 yemek kaşığı zeytinyağı", "en": "1 tbsp olive oil"},
-  {"tr": "4–5 arpacık soğan ya da 1 küçük kuru soğan, ince doğranmış", "en": "4–5 shallots or 1 small onion, finely chopped"},
-  {"tr": "2 diş sarımsak, ince kıyılmış", "en": "2 garlic cloves, finely chopped"},
-  {"tr": "Birkaç dal taze kekik", "en": "A few sprigs of fresh thyme"},
-  {"tr": "Tuz ve karabiber", "en": "Salt and black pepper"},
-  {"tr": "Bir avuç kıyılmış maydanoz", "en": "A handful of chopped parsley"},
-  {"tr": "Servis için kızarmış köy ekmeği", "en": "Toasted country bread, to serve"}
- ],
- "steps": [
-  {"tr": ["Füme eti kızartın", "Kullanıyorsanız füme eti geniş bir tavada zeytinyağıyla çıtır olana kadar kızartıp bir tabağa alın."], "en": ["Crisp the smoked meat", "If using, fry the smoked meat in the olive oil in a large pan until crisp, then set aside."]},
-  {"tr": ["Mantarı yüksek ateşte soteleyin", "Tavaya tereyağını ekleyin. Mantarları tek kat olacak şekilde, gerekirse iki seferde koyun. İlk 3–4 dakika karıştırmadan, suyunu salıp altın rengi olana kadar pişirin."], "en": ["Sear the mushrooms", "Add the butter to the pan. Add the mushrooms in a single layer, in two batches if needed. Leave them undisturbed for 3–4 minutes until their juices cook off and they turn golden."]},
-  {"tr": ["Soğan ve sarımsağı ekleyin", "Arpacık soğanı, sarımsağı ve kekiği ekleyip 2–3 dakika daha çevirin."], "en": ["Add onion and garlic", "Add the shallots, garlic and thyme and cook for 2–3 minutes more."]},
-  {"tr": ["Birleştirin", "Füme eti tavaya geri koyun, tuz ve karabiberle tatlandırın. Ocaktan alıp maydanozu karıştırın."], "en": ["Bring together", "Return the smoked meat to the pan and season with salt and pepper. Take off the heat and stir in the parsley."]},
-  {"tr": ["Servis edin", "Kızarmış ekmeklerin üzerine bolca yığarak sıcak servis edin."], "en": ["Serve", "Pile generously onto toasted bread and serve hot."]}
- ],
- "notes": {
-  "tr": ["Mantarı tavaya fazla doldurursanız haşlanır; kızarması için yer bırakın.", "Etsiz yapmak isterseniz sonunda bir kaşık krema ekleyebilirsiniz."],
-  "en": ["Crowding the pan steams the mushrooms; leave them room to brown.", "For a meat-free version, stir in a spoonful of cream at the end."]
- }
-},
-{
- "id": "elmali-turta",
- "icon": "pie",
- "name": {"tr": "Ahududulu Elmalı Turta", "en": "Apple Tart with Raspberry Jam"},
- "sub": {"tr": "Çıkın Çıkmazı'nın kilerinden", "en": "From the Bag End pantry"},
- "people": {"tr": "Hobbitler · Hobbitköy", "en": "Hobbits · Hobbiton"},
- "time": {"tr": "Yaklaşık 1 saat 30 dakika", "en": "About 1 hour 30 minutes"},
- "serves": {"tr": "8 dilim", "en": "8 slices"},
- "story": {
-  "tr": "Beklenmedik Misafirler gecesi cüceler Bilbo'nun kilerini adeta boşaltır. İsteklerin arasında ahududu reçeli ile elmalı turta da vardır; ardından kıymalı börekler, peynir, soğuk tavuk ve turşu sıralanır. Bu turta, o iki isteği tek tabakta buluşturan bir uyarlamadır.",
-  "en": "On the night of the Unexpected Party, the dwarves all but empty Bilbo's pantry. Among their demands are raspberry jam and apple tart, followed by mince pies, cheese, cold chicken and pickles. This tart is an adaptation that brings those two requests together on one plate."
- },
- "related": [["characters", "64"], ["characters", "787"], ["locations", "2594"], ["races", "61"]],
- "ingredients": [
-  {"tr": "Hamur için: 250 g un", "en": "Pastry: 250 g plain flour"},
-  {"tr": "125 g soğuk tereyağı, küp doğranmış", "en": "125 g cold butter, diced"},
-  {"tr": "2 yemek kaşığı toz şeker ve bir tutam tuz", "en": "2 tbsp caster sugar and a pinch of salt"},
-  {"tr": "1 yumurta ve gerekirse 1–2 yemek kaşığı soğuk su", "en": "1 egg, plus 1–2 tbsp cold water if needed"},
-  {"tr": "İç harç için: 4 orta boy ekşi elma (granny smith ya da amasya)", "en": "Filling: 4 medium tart apples (such as Granny Smith)"},
-  {"tr": "3 yemek kaşığı toz şeker ve 1 çay kaşığı tarçın", "en": "3 tbsp sugar and 1 tsp cinnamon"},
-  {"tr": "Yarım limonun suyu", "en": "Juice of ½ lemon"},
-  {"tr": "1 yemek kaşığı tereyağı", "en": "1 tbsp butter"},
-  {"tr": "4 yemek kaşığı ahududu reçeli", "en": "4 tbsp raspberry jam"}
- ],
- "steps": [
-  {"tr": ["Hamuru yoğurun", "Un, şeker ve tuzu karıştırın. Soğuk tereyağını parmak uçlarınızla ufalayarak kumlu bir doku elde edin. Yumurtayı ekleyip hamuru toparlayın; gerekirse birkaç damla soğuk su ekleyin. Fazla yoğurmayın."], "en": ["Make the pastry", "Mix the flour, sugar and salt. Rub in the cold butter with your fingertips until sandy. Add the egg and bring the dough together, adding a few drops of cold water if needed. Do not overwork it."]},
-  {"tr": ["Dinlendirin", "Hamuru disk şekline getirip streç filme sarın ve buzdolabında 30 dakika dinlendirin."], "en": ["Chill", "Shape into a disc, wrap and chill for 30 minutes."]},
-  {"tr": ["Elmaları hazırlayın", "Elmaların kabuğunu soyup ince dilimleyin. Limon suyu, şeker ve tarçınla harmanlayın."], "en": ["Prepare the apples", "Peel and thinly slice the apples. Toss with the lemon juice, sugar and cinnamon."]},
-  {"tr": ["Kalıba yerleştirin", "Fırını 180 °C'ye ısıtın. Hamuru açıp 24 cm'lik turta kalıbına yerleştirin, tabanını çatalla delin. Reçeli tabana ince bir kat olarak sürün."], "en": ["Line the tin", "Heat the oven to 180 °C (160 °C fan). Roll out the pastry and line a 24 cm tart tin; prick the base with a fork. Spread the jam thinly over the base."]},
-  {"tr": ["Elmaları dizin", "Elma dilimlerini reçelin üzerine gül gibi, iç içe halkalar halinde dizin. Üzerine tereyağını küçük parçalar halinde serpiştirin."], "en": ["Arrange the apples", "Arrange the apple slices over the jam in overlapping rings. Dot with the butter."]},
-  {"tr": ["Pişirin", "40–45 dakika, hamur altın rengini alıp elmalar yumuşayana kadar pişirin. Ilık servis edin."], "en": ["Bake", "Bake for 40–45 minutes, until the pastry is golden and the apples are tender. Serve warm."]}
- ],
- "notes": {
-  "tr": ["Pişince elmaların üzerine bir kaşık reçeli ısıtıp sürerseniz turta parlak görünür.", "Yanında kaymak ya da vanilyalı dondurma çok yakışır."],
-  "en": ["Brush the baked apples with a spoonful of warmed jam for a glossy finish.", "Lovely with clotted cream or vanilla ice cream."]
- }
-},
-{
- "id": "kram",
- "icon": "bread",
- "name": {"tr": "Kram", "en": "Cram"},
- "sub": {"tr": "Dale İnsanlarının yol bisküvisi", "en": "The waybread of the Men of Dale"},
- "people": {"tr": "Dale İnsanları", "en": "Men of Dale"},
- "time": {"tr": "Yaklaşık 1 saat", "en": "About 1 hour"},
- "serves": {"tr": "12–15 parça", "en": "12–15 pieces"},
- "story": {
-  "tr": "Lothlórien'de elflerin verdiği lembası ilk gören Gimli, onu Dale İnsanlarının uzun yolculuklar için pişirdiği kram'a benzetir. Kram uzun süre bozulmayan, kuru ve sert bir yol bisküvisidir; tadından çok dayanıklılığıyla bilinir. Legolas ise lembasın kramla kıyaslanamayacak kadar iyi olduğunu söyleyerek ona gülümser.",
-  "en": "When Gimli first sees the lembas given by the Elves of Lothlórien, he likens it to cram, which the Men of Dale bake for long journeys. Cram is a dry, hard waybread that keeps for a long time, known more for lasting than for flavour. Legolas smiles and says lembas is far better than any cram."
- },
- "related": [["cultures", "3202"], ["locations", "324"], ["locations", "722"], ["cultures", "7556"]],
- "ingredients": [
-  {"tr": "150 g beyaz un", "en": "150 g plain flour"},
-  {"tr": "150 g tam buğday unu", "en": "150 g wholemeal flour"},
-  {"tr": "50 g yulaf ezmesi", "en": "50 g rolled oats"},
-  {"tr": "1 çay kaşığı tuz", "en": "1 tsp salt"},
-  {"tr": "1 çay kaşığı kabartma tozu", "en": "1 tsp baking powder"},
-  {"tr": "60 g eritilmiş tereyağı", "en": "60 g butter, melted"},
-  {"tr": "1 yemek kaşığı bal", "en": "1 tbsp honey"},
-  {"tr": "Yaklaşık 150 ml su", "en": "About 150 ml water"}
- ],
- "steps": [
-  {"tr": ["Kuru malzemeleri karıştırın", "Fırını 180 °C'ye ısıtın. Unları, yulafı, tuzu ve kabartma tozunu geniş bir kapta karıştırın."], "en": ["Mix the dry ingredients", "Heat the oven to 180 °C (160 °C fan). Combine the flours, oats, salt and baking powder in a large bowl."]},
-  {"tr": ["Hamuru toparlayın", "Eritilmiş tereyağını ve balı ekleyin. Suyu azar azar ekleyerek sert, yapışmayan bir hamur elde edin."], "en": ["Bring the dough together", "Add the melted butter and honey. Add the water a little at a time to make a firm dough that does not stick."]},
-  {"tr": ["Açın ve kesin", "Hamuru 1 cm kalınlığında açıp dikdörtgen parçalar kesin. Her birini çatalla birkaç yerinden delin."], "en": ["Roll and cut", "Roll the dough to 1 cm thick and cut into rectangles. Prick each one several times with a fork."]},
-  {"tr": ["Pişirin", "Yağlı kağıt serili tepside 20–25 dakika, hafifçe kızarana kadar pişirin."], "en": ["Bake", "Bake on a lined tray for 20–25 minutes, until lightly browned."]},
-  {"tr": ["Kurutun", "Fırını 120 °C'ye indirin ve parçaları 30 dakika daha kurutun. Fırının kapağını aralayıp içinde soğumaya bırakın."], "en": ["Dry out", "Lower the oven to 120 °C and dry the pieces for another 30 minutes. Leave to cool in the oven with the door ajar."]}
- ],
- "notes": {
-  "tr": ["Kram, peksimet gibi tamamen kuru olmalıdır; bu sayede hava almayan bir kutuda haftalarca saklanır.", "Yolda çay ya da çorbaya batırarak yemek en iyisidir."],
-  "en": ["Like a rusk, cram should be completely dry; that is what lets it keep for weeks in an airtight tin.", "On the road it is best dunked in tea or soup."]
- }
-}
 ]
